@@ -1922,81 +1922,81 @@ This is a measurement of the N6 interface and therefore does not include communi
 
 | A--B | TCP[1]<br>throughput | UDP[2]<br>throughput | UDP[2]<br>packet loss | RTT[3]<br>(msec) |
 | --- | --- | --- | --- | --- |
-| VM-TG --(N6)-- VM-DUT | S:26.8 Gbps<br>R:26.8 Gbps | S:2.04 Gbps<br>R:2.03 Gbps | 0.4 % | 0.262 |
+| VM-TG --(N6)-- VM-DUT | S:32.3 Gbps<br>R:32.2 Gbps | S:5.00 Gbps<br>R:4.16 Gbps | 17 % | 0.266 |
 
-<details><summary>1. iperf3 -c 192.168.16.151</summary>
+<details><summary>1. iperf3 -c 192.168.16.152</summary>
 
 ```
-# iperf3 -c 192.168.16.151
-Connecting to host 192.168.16.151, port 5201
-[  5] local 192.168.16.152 port 58568 connected to 192.168.16.151 port 5201
+# iperf3 -c 192.168.16.152
+Connecting to host 192.168.16.152, port 5201
+[  5] local 192.168.16.151 port 39770 connected to 192.168.16.152 port 5201
 [ ID] Interval           Transfer     Bitrate         Retr  Cwnd
-[  5]   0.00-1.00   sec  3.00 GBytes  25.7 Gbits/sec    0   1.87 MBytes       
-[  5]   1.00-2.00   sec  3.08 GBytes  26.4 Gbits/sec    0   2.30 MBytes       
-[  5]   2.00-3.00   sec  3.10 GBytes  26.7 Gbits/sec    0   2.30 MBytes       
-[  5]   3.00-4.00   sec  3.11 GBytes  26.7 Gbits/sec    0   2.43 MBytes       
-[  5]   4.00-5.00   sec  3.18 GBytes  27.3 Gbits/sec    0   2.84 MBytes       
-[  5]   5.00-6.00   sec  3.21 GBytes  27.5 Gbits/sec    0   2.84 MBytes       
-[  5]   6.00-7.00   sec  3.20 GBytes  27.5 Gbits/sec    0   2.84 MBytes       
-[  5]   7.00-8.00   sec  3.14 GBytes  27.0 Gbits/sec    0   3.62 MBytes       
-[  5]   8.00-9.00   sec  3.14 GBytes  27.0 Gbits/sec    0   3.62 MBytes       
-[  5]   9.00-10.00  sec  3.07 GBytes  26.3 Gbits/sec    0   3.62 MBytes       
+[  5]   0.00-1.00   sec  3.85 GBytes  33.0 Gbits/sec    0   1.52 MBytes       
+[  5]   1.00-2.00   sec  4.20 GBytes  36.1 Gbits/sec    0   1.72 MBytes       
+[  5]   2.00-3.00   sec  4.00 GBytes  34.3 Gbits/sec    0   1.91 MBytes       
+[  5]   3.00-4.00   sec  3.97 GBytes  34.1 Gbits/sec    0   1.91 MBytes       
+[  5]   4.00-5.00   sec  3.90 GBytes  33.5 Gbits/sec    0   1.91 MBytes       
+[  5]   5.00-6.00   sec  3.80 GBytes  32.6 Gbits/sec    0   1.91 MBytes       
+[  5]   6.00-7.00   sec  3.75 GBytes  32.3 Gbits/sec    0   2.01 MBytes       
+[  5]   7.00-8.00   sec  3.37 GBytes  29.0 Gbits/sec    0   2.01 MBytes       
+[  5]   8.00-9.00   sec  3.12 GBytes  26.8 Gbits/sec    0   2.01 MBytes       
+[  5]   9.00-10.00  sec  3.58 GBytes  30.8 Gbits/sec    0   2.01 MBytes       
 - - - - - - - - - - - - - - - - - - - - - - - - -
 [ ID] Interval           Transfer     Bitrate         Retr
-[  5]   0.00-10.00  sec  31.2 GBytes  26.8 Gbits/sec    0             sender
-[  5]   0.00-9.99   sec  31.2 GBytes  26.8 Gbits/sec                  receiver
+[  5]   0.00-10.00  sec  37.6 GBytes  32.3 Gbits/sec    0             sender
+[  5]   0.00-10.00  sec  37.5 GBytes  32.2 Gbits/sec                  receiver
 
 iperf Done.
 ```
 
 </details>
 
-<details><summary>2. iperf3 -c 192.168.16.151 -u -b 5G</summary>
+<details><summary>2. iperf3 -c 192.168.16.152 -u -b 5G</summary>
 
 ```
-# iperf3 -c 192.168.16.151 -u -b 5G
-Connecting to host 192.168.16.151, port 5201
-[  5] local 192.168.16.152 port 52639 connected to 192.168.16.151 port 5201
+# iperf3 -c 192.168.16.152 -u -b 5G
+Connecting to host 192.168.16.152, port 5201
+[  5] local 192.168.16.151 port 56370 connected to 192.168.16.152 port 5201
 [ ID] Interval           Transfer     Bitrate         Total Datagrams
-[  5]   0.00-1.00   sec   242 MBytes  2.03 Gbits/sec  175079  
-[  5]   1.00-2.00   sec   240 MBytes  2.01 Gbits/sec  173824  
-[  5]   2.00-3.00   sec   230 MBytes  1.93 Gbits/sec  166912  
-[  5]   3.00-4.00   sec   246 MBytes  2.07 Gbits/sec  178413  
-[  5]   4.00-5.00   sec   241 MBytes  2.02 Gbits/sec  174618  
-[  5]   5.00-6.00   sec   246 MBytes  2.06 Gbits/sec  177980  
-[  5]   6.00-7.00   sec   247 MBytes  2.07 Gbits/sec  178878  
-[  5]   7.00-8.00   sec   246 MBytes  2.07 Gbits/sec  178375  
-[  5]   8.00-9.00   sec   247 MBytes  2.07 Gbits/sec  178931  
-[  5]   9.00-10.00  sec   248 MBytes  2.08 Gbits/sec  179748  
+[  5]   0.00-1.00   sec   596 MBytes  5.00 Gbits/sec  431303  
+[  5]   1.00-2.00   sec   596 MBytes  5.00 Gbits/sec  431586  
+[  5]   2.00-3.00   sec   596 MBytes  5.00 Gbits/sec  431697  
+[  5]   3.00-4.00   sec   596 MBytes  5.00 Gbits/sec  431618  
+[  5]   4.00-5.00   sec   586 MBytes  4.92 Gbits/sec  424548  
+[  5]   5.00-6.00   sec   606 MBytes  5.08 Gbits/sec  438949  
+[  5]   6.00-7.00   sec   596 MBytes  5.00 Gbits/sec  431332  
+[  5]   7.00-8.00   sec   597 MBytes  5.00 Gbits/sec  431982  
+[  5]   8.00-9.00   sec   596 MBytes  5.00 Gbits/sec  431667  
+[  5]   9.00-10.00  sec   596 MBytes  5.00 Gbits/sec  431625  
 - - - - - - - - - - - - - - - - - - - - - - - - -
 [ ID] Interval           Transfer     Bitrate         Jitter    Lost/Total Datagrams
-[  5]   0.00-10.00  sec  2.38 GBytes  2.04 Gbits/sec  0.000 ms  0/1762758 (0%)  sender
-[  5]   0.00-10.00  sec  2.37 GBytes  2.03 Gbits/sec  0.005 ms  7076/1762758 (0.4%)  receiver
+[  5]   0.00-10.00  sec  5.82 GBytes  5.00 Gbits/sec  0.000 ms  0/4316307 (0%)  sender
+[  5]   0.00-10.00  sec  4.85 GBytes  4.16 Gbits/sec  0.001 ms  723129/4316307 (17%)  receiver
 
 iperf Done.
 ```
 
 </details>
 
-<details><summary>3. ping 192.168.16.151 -c 10</summary>
+<details><summary>3. ping 192.168.16.152 -c 10</summary>
 
 ```
-# ping 192.168.16.151 -c 10
-PING 192.168.16.151 (192.168.16.151) 56(84) bytes of data.
-64 bytes from 192.168.16.151: icmp_seq=1 ttl=64 time=0.285 ms
-64 bytes from 192.168.16.151: icmp_seq=2 ttl=64 time=0.292 ms
-64 bytes from 192.168.16.151: icmp_seq=3 ttl=64 time=0.282 ms
-64 bytes from 192.168.16.151: icmp_seq=4 ttl=64 time=0.221 ms
-64 bytes from 192.168.16.151: icmp_seq=5 ttl=64 time=0.319 ms
-64 bytes from 192.168.16.151: icmp_seq=6 ttl=64 time=0.219 ms
-64 bytes from 192.168.16.151: icmp_seq=7 ttl=64 time=0.260 ms
-64 bytes from 192.168.16.151: icmp_seq=8 ttl=64 time=0.232 ms
-64 bytes from 192.168.16.151: icmp_seq=9 ttl=64 time=0.261 ms
-64 bytes from 192.168.16.151: icmp_seq=10 ttl=64 time=0.258 ms
+# ping 192.168.16.152 -c 10
+PING 192.168.16.152 (192.168.16.152) 56(84) bytes of data.
+64 bytes from 192.168.16.152: icmp_seq=1 ttl=64 time=0.229 ms
+64 bytes from 192.168.16.152: icmp_seq=2 ttl=64 time=0.272 ms
+64 bytes from 192.168.16.152: icmp_seq=3 ttl=64 time=0.243 ms
+64 bytes from 192.168.16.152: icmp_seq=4 ttl=64 time=0.269 ms
+64 bytes from 192.168.16.152: icmp_seq=5 ttl=64 time=0.281 ms
+64 bytes from 192.168.16.152: icmp_seq=6 ttl=64 time=0.256 ms
+64 bytes from 192.168.16.152: icmp_seq=7 ttl=64 time=0.282 ms
+64 bytes from 192.168.16.152: icmp_seq=8 ttl=64 time=0.250 ms
+64 bytes from 192.168.16.152: icmp_seq=9 ttl=64 time=0.281 ms
+64 bytes from 192.168.16.152: icmp_seq=10 ttl=64 time=0.298 ms
 
---- 192.168.16.151 ping statistics ---
-10 packets transmitted, 10 received, 0% packet loss, time 9215ms
-rtt min/avg/max/mdev = 0.219/0.262/0.319/0.030 ms
+--- 192.168.16.152 ping statistics ---
+10 packets transmitted, 10 received, 0% packet loss, time 9242ms
+rtt min/avg/max/mdev = 0.229/0.266/0.298/0.020 ms
 ```
 
 </details>
