@@ -368,12 +368,9 @@ Set the OS kernel parameter according to [this](https://github.com/s5uishida/ins
 
 ### a-1. Network settings of Open5GS 5GC UPF (TUN)
 
-First, uncomment the next line in the `/etc/sysctl.conf` file and reflect it in the OS.
+First, enable IPv4 Forwarding.
 ```
-net.ipv4.ip_forward=1
-```
-```
-# sysctl -p
+# sysctl -w net.ipv4.ip_forward=1
 ```
 Next, down the interface `ens18` of the VM-DUT to delete default GW.
 ```
@@ -390,12 +387,9 @@ Then, configure the TUNnel interface.
 
 ### a-2. Network settings of Open5GS 5GC UPF (TAP)
 
-First, uncomment the next line in the `/etc/sysctl.conf` file and reflect it in the OS.
+First, enable IPv4 Forwarding.
 ```
-net.ipv4.ip_forward=1
-```
-```
-# sysctl -p
+# sysctl -w net.ipv4.ip_forward=1
 ```
 Next, down the interface `ens18` of the VM-DUT to delete default GW.
 ```
@@ -412,12 +406,9 @@ Then, configure the TAP interface.
 
 ### b. Network settings of free5GC 5GC UPF
 
-First, uncomment the next line in the `/etc/sysctl.conf` file and reflect it in the OS.
+First, enable IPv4 Forwarding.
 ```
-net.ipv4.ip_forward=1
-```
-```
-# sysctl -p
+# sysctl -w net.ipv4.ip_forward=1
 ```
 Next, down the interface `ens18` of the VM-DUT to delete default GW.
 ```
@@ -434,12 +425,9 @@ See [this](https://github.com/s5uishida/install_vpp_upf_dpdk#setup_up).
 
 ### d. Network settings of eUPF
 
-First, uncomment the next line in the `/etc/sysctl.conf` file and reflect it in the OS.
+First, enable IPv4 Forwarding.
 ```
-net.ipv4.ip_forward=1
-```
-```
-# sysctl -p
+# sysctl -w net.ipv4.ip_forward=1
 ```
 Next, down the interface `ens18` of the VM-DUT to delete default GW.
 ```
