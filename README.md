@@ -438,8 +438,11 @@ Next, down the interface `ens18` of the VM-DUT to delete default GW.
 
 ### e-1. Network settings of OAI-CN5G-UPF (Simple Switch)
 
-First, see [this](https://github.com/s5uishida/install_oai_upf#network_settings).
-Then, down the interface `ens18` of the VM-DUT to delete default GW.
+First, enable IPv4 Forwarding.
+```
+# sysctl -w net.ipv4.ip_forward=1
+```
+Next, down the interface `ens18` of the VM-DUT to delete default GW.
 ```
 # ip link set dev ens18 down
 ```
@@ -448,7 +451,11 @@ Then, down the interface `ens18` of the VM-DUT to delete default GW.
 
 ### e-2. Network settings of OAI-CN5G-UPF (eBPF/XDP)
 
-Down the interface `ens18` of the VM-DUT to delete default GW.
+First, enable IPv4 Forwarding.
+```
+# sysctl -w net.ipv4.ip_forward=1
+```
+Next, down the interface `ens18` of the VM-DUT to delete default GW.
 ```
 # ip link set dev ens18 down
 ```
