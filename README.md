@@ -1011,7 +1011,7 @@ tui>
 
 </details>
 
-<details><summary>d. logs for eUPF v0.7.2</summary>
+<details><summary>d. logs for eUPF v0.7.2 (native mode)</summary>
 
 **UpLink measurement**
 ```
@@ -1661,7 +1661,7 @@ trex>
 
 </details>
 
-<details><summary>d. logs for eUPF v0.7.2</summary>
+<details><summary>d. logs for eUPF v0.7.2 (native mode)</summary>
 
 **UpLink measurement**
 ```
