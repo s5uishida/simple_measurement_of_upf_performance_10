@@ -74,33 +74,33 @@ The built simulation environment is as follows.
 <img src="./images/network-overview.png" title="./images/network-overview.png" width=700px></img>
 
 Simple PFCP Client, TRex used are as follows.
-- Simple PFCP Client (2026.01.14) - https://github.com/s5uishida/simple_pfcp_client
+- Simple PFCP Client (2026.12.28) - https://github.com/s5uishida/simple_pfcp_client
 - TRex v3.08 (2025.11.05) - https://github.com/cisco-system-traffic-generator/trex-core
-- Scapy v2.6.1 (2024.11.05) - https://github.com/secdev/scapy
+- Scapy v2.8.0 (2026.11.12) - https://github.com/secdev/scapy
 
 The UPFs used are as follows.
-- Open5GS v2.8.0 (2026.10.09) - https://github.com/open5gs/open5gs
-- free5GC UPF (go-upf) v1.3.0 (2026.09.05) - https://github.com/free5gc/go-upf  
-  gtp5g v0.10.2 (2026.08.04) - https://github.com/free5gc/gtp5g
+- Open5GS v2.8.0 (2026.12.27) - https://github.com/open5gs/open5gs
+- free5GC UPF (go-upf) v1.4.0 (2026.12.24) - https://github.com/free5gc/go-upf  
+  gtp5g v0.10.3 (2026.08.04) - https://github.com/free5gc/gtp5g
 - UPG-VPP v1.13.0 (2024.03.25) - https://github.com/travelping/upg-vpp
-- eUPF v0.7.1 (2026.10.05) - https://github.com/edgecomllc/eupf
-- OAI-CN5G-UPF v2.2.1 (2026.10.07) - https://github.com/openairinterface/oai-cn5g-upf
+- eUPF v0.7.2 (2026.10.30) - https://github.com/edgecomllc/eupf
+- OAI-CN5G-UPF v2.2.1 (2026.12.21) - https://github.com/openairinterface/oai-cn5g-upf
 
 Each VMs are as follows.  
 | VM | SW & Role | IP address | OS | CPU | Mem | HDD |
 | --- | --- | --- | --- | --- | --- | --- |
 | VM1 | Simple PFCP Client | 192.168.0.111/24 | Ubuntu 24.04 | 1 | 1GB | 10GB |
 | VM-TG | TRex<br>Traffic Generator | 192.168.0.131/24 | Ubuntu 24.04 | 3 | 8GB | 10GB |
-| **VM-DUT** | **each UPF DUT<br>(Device Under Test)** | **192.168.0.151/24** | **Ubuntu 24.04** | **2** | **8GB** | **20GB** |
+| **VM-DUT** | **each UPF DUT<br>(Device Under Test)** | **192.168.0.151/24** | **Ubuntu 24.04<br>or 26.04** | **2** | **8GB** | **20GB** |
 
 **Each VM-DUT(UPFs) are as follows.**
 | # | SW / *packet processing* | Date | Commit | OS |
 | --- | --- | --- | --- | --- |
-| a | Open5GS UPF v2.8.0<br>***user space*** | 2026.10.09 | `d5d735c67356ff4cb2d86be6effadcc351b5b7b5` | Ubuntu 24.04 |
-| b | free5GC UPF<br>(go-upf) v1.3.0<br>***kernel module*** | 2026.09.05 | `616a4ff6cbd2e7de2bccd39399f37425f373bcc8` | Ubuntu 24.04 |
+| a | Open5GS UPF v2.8.0<br>***user space*** | 2026.12.27 | `ea470c9482cce0df3f29db458289590dda70a75e` | Ubuntu 26.04 |
+| b | free5GC UPF<br>(go-upf) v1.4.0<br>***kernel module*** | 2026.12.24 | `475e0b8865aa14ac603e5b18a9acadf693c40fe6` | Ubuntu 26.04 |
 | c | UPG-VPP v1.13.0<br>***DPDK/VPP*** | 2024.03.25 | `dfdf64000566d35955d7c180720ff66086bd3572` | Ubuntu 24.04 |
-| d | eUPF v0.7.1<br>***eBPF/XDP*** | 2026.10.05 | `48f257edff3030b5a653d9484611636c05986a7f` | Ubuntu 24.04 |
-| e | OAI-CN5G-UPF v2.2.1<br>***eBPF/XDP*** | 2026.10.07 | `7a028b7bef5a8d7a96e0f4b9d7d2fe6e9db726a0` | Ubuntu 24.04 |
+| d | eUPF v0.7.2<br>***eBPF/XDP*** | 2026.10.30 | `758ad14f6d350dafc2ff24b8bdcef3114415dfe6` | Ubuntu 26.04 |
+| e | OAI-CN5G-UPF v2.2.1<br>***eBPF/XDP*** | 2026.12.21 | `ed7ffc9573946b923feaccac9b81ec759fd9b16c` | Ubuntu 24.04 |
 
 The network interfaces of each VM except VM-DUT are as follows.
 | VM | Device | Model | Linux Bridge | IP address | Interface |
@@ -161,13 +161,13 @@ UE IP address and TEID are as follows.
 ## Changes in configuration files of Simple PFCP Client, TRex and UPFs
 
 Please refer to the following for building Simple PFCP Client, TRex and UPFs respectively.
-- Simple PFCP Client (2026.01.14) - https://github.com/s5uishida/simple_pfcp_client
-- TRex v3.08 (2026.01.14) - https://github.com/s5uishida/install_trex
-- Open5GS v2.8.0 (2026.10.09) - https://open5gs.org/open5gs/docs/guide/02-building-open5gs-from-sources/
-- free5GC UPF (go-upf) v1.3.0 (2026.09.05) - https://free5gc.org/guide/
+- Simple PFCP Client (2026.12.28) - https://github.com/s5uishida/simple_pfcp_client
+- TRex v3.08 (2025.11.05) - https://github.com/s5uishida/install_trex
+- Open5GS v2.8.0 (2026.12.27) - https://open5gs.org/open5gs/docs/guide/02-building-open5gs-from-sources/
+- free5GC UPF (go-upf) v1.4.0 (2026.12.24) - https://free5gc.org/guide/
 - UPG-VPP v1.13.0 (2024.03.25) - https://github.com/s5uishida/install_vpp_upf_dpdk
-- eUPF v0.7.1 (2026.10.05) - https://github.com/s5uishida/install_eupf
-- OAI-CN5G-UPF v2.2.1 (2026.10.07) - https://github.com/s5uishida/install_oai_upf
+- eUPF v0.7.2 (2026.10.30) - https://github.com/s5uishida/install_eupf
+- OAI-CN5G-UPF v2.2.1 (2026.12.21) - https://github.com/s5uishida/install_oai_upf
 
 <a id="changes_pfcp"></a>
 
@@ -465,13 +465,13 @@ Next, down the interface `ens18` of the VM-DUT to delete default GW.
 ## Build Simple PFCP Client, TRex and UPFs
 
 Please refer to the following for building Simple PFCP Client, TRex and UPFs respectively.
-- Simple PFCP Client (2026.01.14) - https://github.com/s5uishida/simple_pfcp_client
-- TRex v3.08 (2026.01.14) - https://github.com/s5uishida/install_trex
-- Open5GS v2.8.0 (2026.10.09) - https://github.com/s5uishida/install_open5gs_upf
-- free5GC UPF (go-upf) v1.3.0 (2026.09.05) - https://github.com/s5uishida/install_goupf
+- Simple PFCP Client (2026.12.28) - https://github.com/s5uishida/simple_pfcp_client
+- TRex v3.08 (2026.12.28) - https://github.com/s5uishida/install_trex
+- Open5GS v2.8.0 (2026.12.27) - https://github.com/s5uishida/install_open5gs_upf
+- free5GC UPF (go-upf) v1.4.0 (2026.12.24) - https://github.com/s5uishida/install_goupf
 - UPG-VPP v1.13.0 (2024.03.25) - https://github.com/s5uishida/install_vpp_upf_dpdk
-- eUPF v0.7.1 (2026.10.05) - https://github.com/s5uishida/install_eupf
-- OAI-CN5G-UPF v2.2.1 (2026.10.07) - https://github.com/s5uishida/install_oai_upf
+- eUPF v0.7.2 (2026.10.30) - https://github.com/s5uishida/install_eupf
+- OAI-CN5G-UPF v2.2.1 (2026.12.21) - https://github.com/s5uishida/install_oai_upf
 
 <a id="run"></a>
 
@@ -569,13 +569,13 @@ In this measurement, the UDP payload size is set to 1400 bytes.
 
 | # | UPF / Date | UpLink<br>Gbps | <br>Kpps | (VM-TG)<br>CPU%[1] | DownLink<br>Gbps | <br>Kpps | (VM-TG)<br>CPU%[1] |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| a-1 | Open5GS UPF v2.8.0 (TUN)<br>2026.10.09 | Tx:1.79<br>Rx:1.39 | Tx:149.79<br>Rx:120.29 | 2.05 | Tx:1.72<br>Rx:1.36 | Tx:148.29<br>Rx:114.3 | 2.2 |
-| a-2 | Open5GS UPF v2.8.0 (TAP)<br>2026.10.09 | Tx:1.79<br>Rx:1.39 | Tx:150.1<br>Rx:120.21 | 1.54 | Tx:1.73<br>Rx:1.49 | Tx:149.85<br>Rx:125.72 | 3.28 |
-| b | free5GC UPF v1.3.0<br>2026.09.05 | Tx:5.91<br>Rx:4.93 | Tx:495.85<br>Rx:426.42 | 5.85 | Tx:5.71<br>Rx:4.34 | Tx:493.76<br>Rx:365.23 | 5.88 |
-| c | UPG-VPP v1.13.0<br>2024.03.25 | Tx:10.51<br>Rx:8.51 | Tx:881.95<br>Rx:735.49 | 72.12 | Tx:10.62<br>Rx:9.04 | Tx:918.04<br>Rx:762.34 | 74.15 |
-| d | eUPF v0.7.1 (native mode)<br>2026.10.05 | Tx:11.04<br>Rx:9.12 | Tx:926.08<br>Rx:788.27 | 77.73 | Tx:10.21<br>Rx:9.38 | Tx:887.21<br>Rx:786.85 | 66.91 |
-| e-1 | OAI-CN5G-UPF v2.2.1<br>(Simple Switch)<br>2026.10.07 | Tx:3.56<br>Rx:2.21 | Tx:298.78<br>Rx:190.8 | 4.46 | Tx:4.6<br>Rx:3.55 | Tx:397.44<br>Rx:297.76 | 4.68 |
-| e-2 | OAI-CN5G-UPF v2.2.1<br>(eBPF/XDP)<br>2026.10.07 | Tx:11.09<br>Rx:9.13 | Tx:930.37<br>Rx:789.35 | 72.77 | Tx:10.67<br>Rx:9.24 | Tx:922.2<br>Rx:775.18 | 65.72 |
+| a-1 | Open5GS UPF v2.8.0 (TUN)<br>2026.12.27 | Tx:2.35<br>Rx:1.8 | Tx:196.87<br>Rx:155.82 | 1.33 | Tx:2.3<br>Rx:1.92 | Tx:198.58<br>Rx:161.67 | 1.52 |
+| a-2 | Open5GS UPF v2.8.0 (TAP)<br>2026.12.27 | Tx:2.34<br>Rx:1.97 | Tx:196.01<br>Rx:170.19 | 1.61 | Tx:2.3<br>Rx:2.04 | Tx:198.49<br>Rx:172.2 | 1.99 |
+| b | free5GC UPF v1.4.0<br>2026.12.24 | Tx:5.61<br>Rx:5.29 | Tx:470.71<br>Rx:457.35 | 3.23 | Tx:5.55<br>Rx:4.29 | Tx:480.04<br>Rx:360.73 | 3.38 |
+| c | UPG-VPP v1.13.0<br>2024.03.25 | Tx:9.61<br>Rx:8.56 | Tx:806.25<br>Rx:739.58 | 60.1 | Tx:9.37<br>Rx:9.32 | Tx:809.75<br>Rx:785.96 | 49.98 |
+| d | eUPF v0.7.2 (native mode)<br>2026.11.30 | Tx:10.84<br>Rx:10.25 | Tx:909.31<br>Rx:885.68 | 45.71 | Tx:10.81<br>Rx:10.37 | Tx:934.54<br>Rx:869.85 | 47.66 |
+| e-1 | OAI-CN5G-UPF v2.2.1<br>(Simple Switch)<br>2026.12.21 | Tx:3.33<br>Rx:2.72 | Tx:279.61<br>Rx:235.26 | 1.85 | Tx:4.57<br>Rx:3.42 | Tx:394.96<br>Rx:286.77 | 3.31 |
+| e-2 | OAI-CN5G-UPF v2.2.1<br>(eBPF/XDP)<br>2026.12.21 | Tx:11.01<br>Rx:10.29 | Tx:923.66<br>Rx:889.7 | 34.28 | Tx:10.46<br>Rx:10.21 | Tx:904.51<br>Rx:856.69 | 37.58 |
 
 1. CPU load - per core of TRex VM (VM-TG). In this case only one core is used.
 
@@ -583,17 +583,17 @@ In this measurement, the UDP payload size is set to 1400 bytes.
 
 **UpLink measurement**
 ```
-start -f stl/gtp_1pkt_simple.py -p 0 -m 150kpps -d 60
+start -f stl/gtp_1pkt_simple.py -p 0 -m 200kpps -d 60
 ```
 ```
 Global Statistics
 
-connection   : localhost, Port 4501                       total_tx_L2  : 1.79 Gbps                      
-version      : STL @ v3.08                                total_tx_L1  : 1.81 Gbps                      
-cpu_util.    : 2.05% @ 1 cores (1 per dual port)          total_rx     : 1.39 Gbps                      
-rx_cpu_util. : 0.13% / 120.29 Kpps                        total_pps    : 149.79 Kpps                    
-async_util.  : 0% / 14.31 bps                             drop_rate    : 393.9 Mbps                     
-total_cps.   : 0 cps                                      queue_full   : 8,338 pkts                     
+connection   : localhost, Port 4501                       total_tx_L2  : 2.35 Gbps                      
+version      : STL @ v3.08                                total_tx_L1  : 2.38 Gbps                      
+cpu_util.    : 1.33% @ 1 cores (1 per dual port)          total_rx     : 1.8 Gbps                       
+rx_cpu_util. : 0.19% / 155.82 Kpps                        total_pps    : 196.87 Kpps                    
+async_util.  : 0% / 10.85 bps                             drop_rate    : 544.18 Mbps                    
+total_cps.   : 0 cps                                      queue_full   : 0 pkts                         
 
 Port Statistics
 
@@ -603,29 +603,29 @@ owner      |              root |              root |
 link       |                UP |                UP |                   
 state      |      TRANSMITTING |              IDLE |                   
 speed      |          200 Gb/s |          200 Gb/s |                   
-CPU util.  |             2.05% |              0.0% |                   
+CPU util.  |             1.33% |              0.0% |                   
 --         |                   |                   |                   
-Tx bps L2  |         1.79 Gbps |         22.77 bps |         1.79 Gbps 
-Tx bps L1  |         1.81 Gbps |         32.67 bps |         1.81 Gbps 
-Tx pps     |       149.79 Kpps |          0.06 pps |       149.79 Kpps 
-Line Util. |             0.9 % |               0 % |                   
+Tx bps L2  |         2.35 Gbps |        182.18 bps |         2.35 Gbps 
+Tx bps L1  |         2.38 Gbps |        261.39 bps |         2.38 Gbps 
+Tx pps     |       196.87 Kpps |           0.5 pps |       196.87 Kpps 
+Line Util. |            1.19 % |               0 % |                   
 ---        |                   |                   |                   
-Rx bps     |             0 bps |         1.39 Gbps |         1.39 Gbps 
-Rx pps     |             0 pps |       120.29 Kpps |       120.29 Kpps 
+Rx bps     |             0 bps |          1.8 Gbps |          1.8 Gbps 
+Rx pps     |             0 pps |       155.82 Kpps |       155.82 Kpps 
 ----       |                   |                   |                   
-opackets   |           1482503 |                 1 |           1482504 
-ipackets   |                 0 |           1084742 |           1084742 
-obytes     |        2208929470 |                46 |        2208929516 
-ibytes     |                 0 |        1568535532 |        1568535532 
-tx-pkts    |        1.48 Mpkts |            1 pkts |        1.48 Mpkts 
-rx-pkts    |            0 pkts |        1.08 Mpkts |        1.08 Mpkts 
-tx-bytes   |           2.21 GB |              46 B |           2.21 GB 
-rx-bytes   |               0 B |           1.57 GB |           1.57 GB 
+opackets   |           1231400 |                 1 |           1231401 
+ipackets   |                 0 |           1029559 |           1029559 
+obytes     |        1834786000 |                46 |        1834786046 
+ibytes     |                 0 |        1488740914 |        1488740914 
+tx-pkts    |        1.23 Mpkts |            1 pkts |        1.23 Mpkts 
+rx-pkts    |            0 pkts |        1.03 Mpkts |        1.03 Mpkts 
+tx-bytes   |           1.83 GB |              46 B |           1.83 GB 
+rx-bytes   |               0 B |           1.49 GB |           1.49 GB 
 -----      |                   |                   |                   
 oerrors    |                 0 |                 0 |                 0 
 ierrors    |                 0 |                 0 |                 0 
 
-status:  /
+status:  -
 
 Press 'ESC' for navigation panel...
 status: 
@@ -635,17 +635,17 @@ tui>
 
 **DownLink measurement**
 ```
-start -f stl/udp_1pkt_simple.py -p 1 -m 150kpps -d 60
+start -f stl/udp_1pkt_simple.py -p 1 -m 200kpps -d 60
 ```
 ```
 Global Statistics
 
-connection   : localhost, Port 4501                       total_tx_L2  : 1.72 Gbps                      
-version      : STL @ v3.08                                total_tx_L1  : 1.74 Gbps                      
-cpu_util.    : 2.2% @ 1 cores (1 per dual port)           total_rx     : 1.36 Gbps                      
-rx_cpu_util. : 0.08% / 114.3 Kpps                         total_pps    : 148.29 Kpps                    
-async_util.  : 0% / 12.25 bps                             drop_rate    : 360.35 Mbps                    
-total_cps.   : 0 cps                                      queue_full   : 45,015 pkts                    
+connection   : localhost, Port 4501                       total_tx_L2  : 2.3 Gbps                       
+version      : STL @ v3.08                                total_tx_L1  : 2.33 Gbps                      
+cpu_util.    : 1.52% @ 1 cores (1 per dual port)          total_rx     : 1.92 Gbps                      
+rx_cpu_util. : 0.19% / 161.67 Kpps                        total_pps    : 198.58 Kpps                    
+async_util.  : 0% / 8.01 bps                              drop_rate    : 380.48 Mbps                    
+total_cps.   : 0 cps                                      queue_full   : 0 pkts                         
 
 Port Statistics
 
@@ -655,24 +655,24 @@ owner      |              root |              root |
 link       |                UP |                UP |                   
 state      |              IDLE |      TRANSMITTING |                   
 speed      |          200 Gb/s |          200 Gb/s |                   
-CPU util.  |              0.0% |              2.2% |                   
+CPU util.  |              0.0% |             1.52% |                   
 --         |                   |                   |                   
-Tx bps L2  |         91.09 bps |         1.72 Gbps |         1.72 Gbps 
-Tx bps L1  |        130.69 bps |         1.74 Gbps |         1.74 Gbps 
-Tx pps     |          0.25 pps |       148.29 Kpps |       148.29 Kpps 
-Line Util. |               0 % |            0.87 % |                   
+Tx bps L2  |         91.09 bps |          2.3 Gbps |          2.3 Gbps 
+Tx bps L1  |        130.69 bps |         2.33 Gbps |         2.33 Gbps 
+Tx pps     |          0.25 pps |       198.58 Kpps |       198.58 Kpps 
+Line Util. |               0 % |            1.16 % |                   
 ---        |                   |                   |                   
-Rx bps     |         1.36 Gbps |             0 bps |         1.36 Gbps 
-Rx pps     |        114.3 Kpps |             0 pps |        114.3 Kpps 
+Rx bps     |         1.92 Gbps |             0 bps |         1.92 Gbps 
+Rx pps     |       161.67 Kpps |             0 pps |       161.67 Kpps 
 ----       |                   |                   |                   
-opackets   |           4500003 |           5595667 |          10095670 
-ipackets   |           4200803 |           3264346 |           7465149 
-obytes     |        6705001582 |        8091333082 |       14796334664 
-ibytes     |        6225587174 |        4720242916 |       10945830090 
-tx-pkts    |         4.5 Mpkts |         5.6 Mpkts |        10.1 Mpkts 
-rx-pkts    |         4.2 Mpkts |        3.26 Mpkts |        7.47 Mpkts 
-tx-bytes   |           6.71 GB |           8.09 GB |           14.8 GB 
-rx-bytes   |           6.23 GB |           4.72 GB |          10.95 GB 
+opackets   |                 1 |           1605064 |           1605065 
+ipackets   |           1349122 |                 0 |           1349122 
+obytes     |                46 |        2320922544 |        2320922590 
+ibytes     |        1999397368 |                 0 |        1999397368 
+tx-pkts    |            1 pkts |        1.61 Mpkts |        1.61 Mpkts 
+rx-pkts    |        1.35 Mpkts |            0 pkts |        1.35 Mpkts 
+tx-bytes   |              46 B |           2.32 GB |           2.32 GB 
+rx-bytes   |              2 GB |               0 B |              2 GB 
 -----      |                   |                   |                   
 oerrors    |                 0 |                 0 |                 0 
 ierrors    |                 0 |                 0 |                 0 
@@ -691,17 +691,17 @@ tui>
 
 **UpLink measurement**
 ```
-start -f stl/gtp_1pkt_simple.py -p 0 -m 150kpps -d 60
+start -f stl/gtp_1pkt_simple.py -p 0 -m 200kpps -d 60
 ```
 ```
 Global Statistics
 
-connection   : localhost, Port 4501                       total_tx_L2  : 1.79 Gbps                      
-version      : STL @ v3.08                                total_tx_L1  : 1.81 Gbps                      
-cpu_util.    : 1.54% @ 1 cores (1 per dual port)          total_rx     : 1.39 Gbps                      
-rx_cpu_util. : 0.1% / 120.21 Kpps                         total_pps    : 150.1 Kpps                     
-async_util.  : 0% / 21.48 bps                             drop_rate    : 398.62 Mbps                    
-total_cps.   : 0 cps                                      queue_full   : 7,796 pkts                     
+connection   : localhost, Port 4501                       total_tx_L2  : 2.34 Gbps                      
+version      : STL @ v3.08                                total_tx_L1  : 2.37 Gbps                      
+cpu_util.    : 1.61% @ 1 cores (1 per dual port)          total_rx     : 1.97 Gbps                      
+rx_cpu_util. : 0.11% / 170.19 Kpps                        total_pps    : 196.01 Kpps                    
+async_util.  : 0% / 9.57 bps                              drop_rate    : 367.69 Mbps                    
+total_cps.   : 0 cps                                      queue_full   : 0 pkts                         
 
 Port Statistics
 
@@ -711,24 +711,132 @@ owner      |              root |              root |
 link       |                UP |                UP |                   
 state      |      TRANSMITTING |              IDLE |                   
 speed      |          200 Gb/s |          200 Gb/s |                   
-CPU util.  |             1.54% |              0.0% |                   
+CPU util.  |             1.61% |              0.0% |                   
 --         |                   |                   |                   
-Tx bps L2  |         1.79 Gbps |             0 bps |         1.79 Gbps 
-Tx bps L1  |         1.81 Gbps |             0 bps |         1.81 Gbps 
-Tx pps     |        150.1 Kpps |             0 pps |        150.1 Kpps 
-Line Util. |            0.91 % |               0 % |                   
+Tx bps L2  |         2.34 Gbps |        182.18 bps |         2.34 Gbps 
+Tx bps L1  |         2.37 Gbps |        261.39 bps |         2.37 Gbps 
+Tx pps     |       196.01 Kpps |           0.5 pps |       196.01 Kpps 
+Line Util. |            1.18 % |               0 % |                   
 ---        |                   |                   |                   
-Rx bps     |             0 bps |         1.39 Gbps |         1.39 Gbps 
-Rx pps     |             0 pps |       120.21 Kpps |       120.21 Kpps 
+Rx bps     |             0 bps |         1.97 Gbps |         1.97 Gbps 
+Rx pps     |             0 pps |       170.19 Kpps |       170.19 Kpps 
 ----       |                   |                   |                   
-opackets   |           2302212 |                 1 |           2302213 
-ipackets   |                 0 |           1691639 |           1691639 
-obytes     |        3430295880 |                46 |        3430295926 
-ibytes     |                 0 |        2446108594 |        2446108594 
-tx-pkts    |         2.3 Mpkts |            1 pkts |         2.3 Mpkts 
-rx-pkts    |            0 pkts |        1.69 Mpkts |        1.69 Mpkts 
-tx-bytes   |           3.43 GB |              46 B |           3.43 GB 
-rx-bytes   |               0 B |           2.45 GB |           2.45 GB 
+opackets   |           1311760 |                 1 |           1311761 
+ipackets   |                 0 |           1073831 |           1073831 
+obytes     |        1954522400 |                46 |        1954522446 
+ibytes     |                 0 |        1552758226 |        1552758226 
+tx-pkts    |        1.31 Mpkts |            1 pkts |        1.31 Mpkts 
+rx-pkts    |            0 pkts |        1.07 Mpkts |        1.07 Mpkts 
+tx-bytes   |           1.95 GB |              46 B |           1.95 GB 
+rx-bytes   |               0 B |           1.55 GB |           1.55 GB 
+-----      |                   |                   |                   
+oerrors    |                 0 |                 0 |                 0 
+ierrors    |                 0 |                 0 |                 0 
+
+status:  \
+
+Press 'ESC' for navigation panel...
+status: 
+
+tui>
+```
+
+**DownLink measurement**
+```
+start -f stl/udp_1pkt_simple.py -p 1 -m 200kpps -d 60
+```
+```
+Global Statistics
+
+connection   : localhost, Port 4501                       total_tx_L2  : 2.3 Gbps                       
+version      : STL @ v3.08                                total_tx_L1  : 2.33 Gbps                      
+cpu_util.    : 1.99% @ 1 cores (1 per dual port)          total_rx     : 2.04 Gbps                      
+rx_cpu_util. : 0.25% / 172.2 Kpps                         total_pps    : 198.49 Kpps                    
+async_util.  : 0% / 10.35 bps                             drop_rate    : 254.49 Mbps                    
+total_cps.   : 0 cps                                      queue_full   : 0 pkts                         
+
+Port Statistics
+
+   port    |         0         |         1         |       total       
+-----------+-------------------+-------------------+------------------
+owner      |              root |              root |                   
+link       |                UP |                UP |                   
+state      |              IDLE |      TRANSMITTING |                   
+speed      |          200 Gb/s |          200 Gb/s |                   
+CPU util.  |              0.0% |             1.99% |                   
+--         |                   |                   |                   
+Tx bps L2  |         91.09 bps |          2.3 Gbps |          2.3 Gbps 
+Tx bps L1  |        130.69 bps |         2.33 Gbps |         2.33 Gbps 
+Tx pps     |          0.25 pps |       198.49 Kpps |       198.49 Kpps 
+Line Util. |               0 % |            1.16 % |                   
+---        |                   |                   |                   
+Rx bps     |         2.04 Gbps |             0 bps |         2.04 Gbps 
+Rx pps     |        172.2 Kpps |             0 pps |        172.2 Kpps 
+----       |                   |                   |                   
+opackets   |                 1 |           1556633 |           1556634 
+ipackets   |           1297003 |                 0 |           1297003 
+obytes     |                46 |        2250891318 |        2250891364 
+ibytes     |        1922157010 |                 0 |        1922157010 
+tx-pkts    |            1 pkts |        1.56 Mpkts |        1.56 Mpkts 
+rx-pkts    |         1.3 Mpkts |            0 pkts |         1.3 Mpkts 
+tx-bytes   |              46 B |           2.25 GB |           2.25 GB 
+rx-bytes   |           1.92 GB |               0 B |           1.92 GB 
+-----      |                   |                   |                   
+oerrors    |                 0 |                 0 |                 0 
+ierrors    |                 0 |                 0 |                 0 
+
+status:  /
+
+Press 'ESC' for navigation panel...
+status: 
+
+tui>
+```
+
+</details>
+
+<details><summary>b. logs for free5GC UPF v1.4.0</summary>
+
+**UpLink measurement**
+```
+start -f stl/gtp_1pkt_simple.py -p 0 -m 500kpps -d 60
+```
+```
+Global Statistics
+
+connection   : localhost, Port 4501                       total_tx_L2  : 5.61 Gbps                      
+version      : STL @ v3.08                                total_tx_L1  : 5.69 Gbps                      
+cpu_util.    : 3.23% @ 1 cores (1 per dual port)          total_rx     : 5.29 Gbps                      
+rx_cpu_util. : 1.39% / 457.35 Kpps                        total_pps    : 470.71 Kpps                    
+async_util.  : 0% / 7.38 bps                              drop_rate    : 0 bps                          
+total_cps.   : 0 cps                                      queue_full   : 0 pkts                         
+
+Port Statistics
+
+   port    |         0         |         1         |       total       
+-----------+-------------------+-------------------+------------------
+owner      |              root |              root |                   
+link       |                UP |                UP |                   
+state      |      TRANSMITTING |              IDLE |                   
+speed      |          200 Gb/s |          200 Gb/s |                   
+CPU util.  |             3.23% |              0.0% |                   
+--         |                   |                   |                   
+Tx bps L2  |         5.61 Gbps |             0 bps |         5.61 Gbps 
+Tx bps L1  |         5.69 Gbps |             0 bps |         5.69 Gbps 
+Tx pps     |       470.71 Kpps |             0 pps |       470.71 Kpps 
+Line Util. |            2.84 % |               0 % |                   
+---        |                   |                   |                   
+Rx bps     |             0 bps |         5.29 Gbps |         5.29 Gbps 
+Rx pps     |             0 pps |       457.35 Kpps |       457.35 Kpps 
+----       |                   |                   |                   
+opackets   |           2351224 |                 0 |           2351224 
+ipackets   |                 0 |           2275905 |           2275905 
+obytes     |        3503323760 |                 0 |        3503323760 
+ibytes     |                 0 |        3290958630 |        3290958630 
+tx-pkts    |        2.35 Mpkts |            0 pkts |        2.35 Mpkts 
+rx-pkts    |            0 pkts |        2.28 Mpkts |        2.28 Mpkts 
+tx-bytes   |            3.5 GB |               0 B |            3.5 GB 
+rx-bytes   |               0 B |           3.29 GB |           3.29 GB 
 -----      |                   |                   |                   
 oerrors    |                 0 |                 0 |                 0 
 ierrors    |                 0 |                 0 |                 0 
@@ -743,125 +851,17 @@ tui>
 
 **DownLink measurement**
 ```
-start -f stl/udp_1pkt_simple.py -p 1 -m 150kpps -d 60
-```
-```
-Global Statistics
-
-connection   : localhost, Port 4501                       total_tx_L2  : 1.73 Gbps                      
-version      : STL @ v3.08                                total_tx_L1  : 1.76 Gbps                      
-cpu_util.    : 3.28% @ 1 cores (1 per dual port)          total_rx     : 1.49 Gbps                      
-rx_cpu_util. : 0.22% / 125.72 Kpps                        total_pps    : 149.85 Kpps                    
-async_util.  : 0% / 18 bps                                drop_rate    : 243 Mbps                       
-total_cps.   : 0 cps                                      queue_full   : 74,252 pkts                    
-
-Port Statistics
-
-   port    |         0         |         1         |       total       
------------+-------------------+-------------------+------------------
-owner      |              root |              root |                   
-link       |                UP |                UP |                   
-state      |              IDLE |      TRANSMITTING |                   
-speed      |          200 Gb/s |          200 Gb/s |                   
-CPU util.  |              0.0% |             3.28% |                   
---         |                   |                   |                   
-Tx bps L2  |             0 bps |         1.73 Gbps |         1.73 Gbps 
-Tx bps L1  |             0 bps |         1.76 Gbps |         1.76 Gbps 
-Tx pps     |             0 pps |       149.85 Kpps |       149.85 Kpps 
-Line Util. |               0 % |            0.88 % |                   
----        |                   |                   |                   
-Rx bps     |         1.49 Gbps |             0 bps |         1.49 Gbps 
-Rx pps     |       125.72 Kpps |             0 pps |       125.72 Kpps 
-----       |                   |                   |                   
-opackets   |           9000015 |           7766403 |          16766418 
-ipackets   |           5755539 |           6543658 |          12299197 
-obytes     |       13410018018 |       11230214538 |       24640232556 
-ibytes     |        8529704490 |        9462125268 |       17991829758 
-tx-pkts    |           9 Mpkts |        7.77 Mpkts |       16.77 Mpkts 
-rx-pkts    |        5.76 Mpkts |        6.54 Mpkts |        12.3 Mpkts 
-tx-bytes   |          13.41 GB |          11.23 GB |          24.64 GB 
-rx-bytes   |           8.53 GB |           9.46 GB |          17.99 GB 
------      |                   |                   |                   
-oerrors    |                 0 |                 0 |                 0 
-ierrors    |                 0 |                 0 |                 0 
-
-status:  \
-
-Press 'ESC' for navigation panel...
-status: 
-
-tui>
-```
-
-</details>
-
-<details><summary>b. logs for free5GC UPF v1.3.0</summary>
-
-**UpLink measurement**
-```
-start -f stl/gtp_1pkt_simple.py -p 0 -m 500kpps -d 60
-```
-```
-Global Statistics
-
-connection   : localhost, Port 4501                       total_tx_L2  : 5.91 Gbps                      
-version      : STL @ v3.08                                total_tx_L1  : 5.99 Gbps                      
-cpu_util.    : 5.85% @ 1 cores (1 per dual port)          total_rx     : 4.93 Gbps                      
-rx_cpu_util. : 0.87% / 426.42 Kpps                        total_pps    : 495.85 Kpps                    
-async_util.  : 0% / 26.28 bps                             drop_rate    : 977.67 Mbps                    
-total_cps.   : 0 cps                                      queue_full   : 579,817 pkts                   
-
-Port Statistics
-
-   port    |         0         |         1         |       total       
------------+-------------------+-------------------+------------------
-owner      |              root |              root |                   
-link       |                UP |                UP |                   
-state      |      TRANSMITTING |              IDLE |                   
-speed      |          200 Gb/s |          200 Gb/s |                   
-CPU util.  |             5.85% |              0.0% |                   
---         |                   |                   |                   
-Tx bps L2  |         5.91 Gbps |          0.71 bps |         5.91 Gbps 
-Tx bps L1  |         5.99 Gbps |          1.02 bps |         5.99 Gbps 
-Tx pps     |       495.85 Kpps |             0 pps |       495.85 Kpps 
-Line Util. |            2.99 % |               0 % |                   
----        |                   |                   |                   
-Rx bps     |             0 bps |         4.93 Gbps |         4.93 Gbps 
-Rx pps     |             0 pps |       426.42 Kpps |       426.42 Kpps 
-----       |                   |                   |                   
-opackets   |          22656708 |          15000015 |          37656723 
-ipackets   |          11009152 |          19310329 |          30319481 
-obytes     |       33758492032 |       21690017490 |       55448509522 
-ibytes     |       16359595580 |       27922730162 |       44282325742 
-tx-pkts    |       22.66 Mpkts |          15 Mpkts |       37.66 Mpkts 
-rx-pkts    |       11.01 Mpkts |       19.31 Mpkts |       30.32 Mpkts 
-tx-bytes   |          33.76 GB |          21.69 GB |          55.45 GB 
-rx-bytes   |          16.36 GB |          27.92 GB |          44.28 GB 
------      |                   |                   |                   
-oerrors    |                 0 |                 0 |                 0 
-ierrors    |                 0 |                 0 |                 0 
-
-status:  -
-
-Press 'ESC' for navigation panel...
-status: 
-
-tui>
-```
-
-**DownLink measurement**
-```
 start -f stl/udp_1pkt_simple.py -p 1 -m 500kpps -d 60
 ```
 ```
 Global Statistics
 
-connection   : localhost, Port 4501                       total_tx_L2  : 5.71 Gbps                      
-version      : STL @ v3.08                                total_tx_L1  : 5.79 Gbps                      
-cpu_util.    : 5.88% @ 1 cores (1 per dual port)          total_rx     : 4.34 Gbps                      
-rx_cpu_util. : 0.75% / 365.23 Kpps                        total_pps    : 493.76 Kpps                    
-async_util.  : 0% / 24.78 bps                             drop_rate    : 1.37 Gbps                      
-total_cps.   : 0 cps                                      queue_full   : 1,742,856 pkts                 
+connection   : localhost, Port 4501                       total_tx_L2  : 5.55 Gbps                      
+version      : STL @ v3.08                                total_tx_L1  : 5.63 Gbps                      
+cpu_util.    : 3.38% @ 1 cores (1 per dual port)          total_rx     : 4.29 Gbps                      
+rx_cpu_util. : 0.72% / 360.73 Kpps                        total_pps    : 480.04 Kpps                    
+async_util.  : 0% / 8.53 bps                              drop_rate    : 1.26 Gbps                      
+total_cps.   : 0 cps                                      queue_full   : 0 pkts                         
 
 Port Statistics
 
@@ -871,29 +871,29 @@ owner      |              root |              root |
 link       |                UP |                UP |                   
 state      |              IDLE |      TRANSMITTING |                   
 speed      |          200 Gb/s |          200 Gb/s |                   
-CPU util.  |              0.0% |             5.88% |                   
+CPU util.  |              0.0% |             3.38% |                   
 --         |                   |                   |                   
-Tx bps L2  |             0 bps |         5.71 Gbps |         5.71 Gbps 
-Tx bps L1  |             0 bps |         5.79 Gbps |         5.79 Gbps 
-Tx pps     |             0 pps |       493.76 Kpps |       493.76 Kpps 
-Line Util. |               0 % |             2.9 % |                   
+Tx bps L2  |             0 bps |         5.55 Gbps |         5.55 Gbps 
+Tx bps L1  |             0 bps |         5.63 Gbps |         5.63 Gbps 
+Tx pps     |             0 pps |       480.04 Kpps |       480.04 Kpps 
+Line Util. |               0 % |            2.81 % |                   
 ---        |                   |                   |                   
-Rx bps     |         4.34 Gbps |             0 bps |         4.34 Gbps 
-Rx pps     |       365.23 Kpps |             0 pps |       365.23 Kpps 
+Rx bps     |         4.29 Gbps |             0 bps |         4.29 Gbps 
+Rx pps     |       360.73 Kpps |             0 pps |       360.73 Kpps 
 ----       |                   |                   |                   
-opackets   |          45000008 |          64289246 |         109289254 
-ipackets   |          45740488 |          38083230 |          83823718 
-obytes     |       67050004700 |       92962241316 |      160012246016 
-ibytes     |       67970356556 |       55068340808 |      123038697364 
-tx-pkts    |          45 Mpkts |       64.29 Mpkts |      109.29 Mpkts 
-rx-pkts    |       45.74 Mpkts |       38.08 Mpkts |       83.82 Mpkts 
-tx-bytes   |          67.05 GB |          92.96 GB |         160.01 GB 
-rx-bytes   |          67.97 GB |          55.07 GB |         123.04 GB 
+opackets   |                 0 |           2857417 |           2857417 
+ipackets   |           2242544 |                 0 |           2242544 
+obytes     |                 0 |        4131824982 |        4131824982 
+ibytes     |        3332420384 |                 0 |        3332420384 
+tx-pkts    |            0 pkts |        2.86 Mpkts |        2.86 Mpkts 
+rx-pkts    |        2.24 Mpkts |            0 pkts |        2.24 Mpkts 
+tx-bytes   |               0 B |           4.13 GB |           4.13 GB 
+rx-bytes   |           3.33 GB |               0 B |           3.33 GB 
 -----      |                   |                   |                   
 oerrors    |                 0 |                 0 |                 0 
 ierrors    |                 0 |                 0 |                 0 
 
-status:  \
+status:  /
 
 Press 'ESC' for navigation panel...
 status: 
@@ -912,12 +912,12 @@ start -f stl/gtp_1pkt_simple.py -p 0 -m 1000kpps -d 60
 ```
 Global Statistics
 
-connection   : localhost, Port 4501                       total_tx_L2  : 10.51 Gbps                     
-version      : STL @ v3.08                                total_tx_L1  : 10.65 Gbps                     
-cpu_util.    : 72.12% @ 1 cores (1 per dual port)         total_rx     : 8.51 Gbps                      
-rx_cpu_util. : 1.49% / 735.49 Kpps                        total_pps    : 881.95 Kpps                    
-async_util.  : 0% / 17.19 bps                             drop_rate    : 2 Gbps                         
-total_cps.   : 0 cps                                      queue_full   : 5,442,758 pkts                 
+connection   : localhost, Port 4501                       total_tx_L2  : 9.61 Gbps                      
+version      : STL @ v3.08                                total_tx_L1  : 9.74 Gbps                      
+cpu_util.    : 60.1% @ 1 cores (1 per dual port)          total_rx     : 8.56 Gbps                      
+rx_cpu_util. : 1.99% / 739.58 Kpps                        total_pps    : 806.25 Kpps                    
+async_util.  : 0% / 13.32 bps                             drop_rate    : 1.06 Gbps                      
+total_cps.   : 0 cps                                      queue_full   : 3,376,475 pkts                 
 
 Port Statistics
 
@@ -927,29 +927,29 @@ owner      |              root |              root |
 link       |                UP |                UP |                   
 state      |      TRANSMITTING |              IDLE |                   
 speed      |          200 Gb/s |          200 Gb/s |                   
-CPU util.  |            72.12% |              0.0% |                   
+CPU util.  |             60.1% |              0.0% |                   
 --         |                   |                   |                   
-Tx bps L2  |        10.51 Gbps |             0 bps |        10.51 Gbps 
-Tx bps L1  |        10.65 Gbps |             0 bps |        10.65 Gbps 
-Tx pps     |       881.95 Kpps |             0 pps |       881.95 Kpps 
-Line Util. |            5.33 % |               0 % |                   
+Tx bps L2  |         9.61 Gbps |             0 bps |         9.61 Gbps 
+Tx bps L1  |         9.74 Gbps |             0 bps |         9.74 Gbps 
+Tx pps     |       806.25 Kpps |             0 pps |       806.25 Kpps 
+Line Util. |            4.87 % |               0 % |                   
 ---        |                   |                   |                   
-Rx bps     |             0 bps |         8.51 Gbps |         8.51 Gbps 
-Rx pps     |             0 pps |       735.49 Kpps |       735.49 Kpps 
+Rx bps     |             0 bps |         8.56 Gbps |         8.56 Gbps 
+Rx pps     |             0 pps |       739.58 Kpps |       739.58 Kpps 
 ----       |                   |                   |                   
-opackets   |           6714407 |                 0 |           6714407 
-ipackets   |                 0 |           5288485 |           5288485 
-obytes     |       10004466430 |                 0 |       10004466430 
-ibytes     |                 0 |        7647149310 |        7647149310 
-tx-pkts    |        6.71 Mpkts |            0 pkts |        6.71 Mpkts 
-rx-pkts    |            0 pkts |        5.29 Mpkts |        5.29 Mpkts 
-tx-bytes   |             10 GB |               0 B |             10 GB 
-rx-bytes   |               0 B |           7.65 GB |           7.65 GB 
+opackets   |           4305076 |                 0 |           4305076 
+ipackets   |                 0 |           3780941 |           3780941 
+obytes     |        6414563240 |                 0 |        6414563240 
+ibytes     |                 0 |        5467240686 |        5467240686 
+tx-pkts    |        4.31 Mpkts |            0 pkts |        4.31 Mpkts 
+rx-pkts    |            0 pkts |        3.78 Mpkts |        3.78 Mpkts 
+tx-bytes   |           6.41 GB |               0 B |           6.41 GB 
+rx-bytes   |               0 B |           5.47 GB |           5.47 GB 
 -----      |                   |                   |                   
 oerrors    |                 0 |                 0 |                 0 
 ierrors    |                 0 |                 0 |                 0 
 
-status:  /
+status:  |
 
 Press 'ESC' for navigation panel...
 status: 
@@ -964,12 +964,12 @@ start -f stl/udp_1pkt_simple.py -p 1 -m 1000kpps -d 60
 ```
 Global Statistics
 
-connection   : localhost, Port 4501                       total_tx_L2  : 10.62 Gbps                     
-version      : STL @ v3.08                                total_tx_L1  : 10.77 Gbps                     
-cpu_util.    : 74.15% @ 1 cores (1 per dual port)         total_rx     : 9.04 Gbps                      
-rx_cpu_util. : 1.54% / 762.37 Kpps                        total_pps    : 918.04 Kpps                    
-async_util.  : 0% / 9.35 bps                              drop_rate    : 1.58 Gbps                      
-total_cps.   : 0 cps                                      queue_full   : 10,564,007 pkts                
+connection   : localhost, Port 4501                       total_tx_L2  : 9.37 Gbps                      
+version      : STL @ v3.08                                total_tx_L1  : 9.5 Gbps                       
+cpu_util.    : 49.98% @ 1 cores (1 per dual port)         total_rx     : 9.32 Gbps                      
+rx_cpu_util. : 1.74% / 785.95 Kpps                        total_pps    : 809.75 Kpps                    
+async_util.  : 0% / 14.82 bps                             drop_rate    : 0 bps                          
+total_cps.   : 0 cps                                      queue_full   : 2,711,827 pkts                 
 
 Port Statistics
 
@@ -979,29 +979,29 @@ owner      |              root |              root |
 link       |                UP |                UP |                   
 state      |              IDLE |      TRANSMITTING |                   
 speed      |          200 Gb/s |          200 Gb/s |                   
-CPU util.  |              0.0% |            74.15% |                   
+CPU util.  |              0.0% |            49.98% |                   
 --         |                   |                   |                   
-Tx bps L2  |             0 bps |        10.62 Gbps |        10.62 Gbps 
-Tx bps L1  |             0 bps |        10.77 Gbps |        10.77 Gbps 
-Tx pps     |             0 pps |       918.04 Kpps |       918.04 Kpps 
-Line Util. |               0 % |            5.38 % |                   
+Tx bps L2  |             0 bps |         9.37 Gbps |         9.37 Gbps 
+Tx bps L1  |             0 bps |          9.5 Gbps |          9.5 Gbps 
+Tx pps     |             0 pps |       809.75 Kpps |       809.75 Kpps 
+Line Util. |               0 % |            4.75 % |                   
 ---        |                   |                   |                   
-Rx bps     |         9.04 Gbps |             0 bps |         9.04 Gbps 
-Rx pps     |       762.34 Kpps |             0 pps |       762.34 Kpps 
+Rx bps     |         9.32 Gbps |             0 bps |         9.32 Gbps 
+Rx pps     |       785.96 Kpps |             0 pps |       785.96 Kpps 
 ----       |                   |                   |                   
-opackets   |                 0 |          14427208 |          14427208 
-ipackets   |          11549513 |                 0 |          11549513 
-obytes     |                 0 |       20861742768 |       20861742768 
-ibytes     |       17116378266 |                 0 |       17116378266 
-tx-pkts    |            0 pkts |       14.43 Mpkts |       14.43 Mpkts 
-rx-pkts    |       11.55 Mpkts |            0 pkts |       11.55 Mpkts 
-tx-bytes   |               0 B |          20.86 GB |          20.86 GB 
-rx-bytes   |          17.12 GB |               0 B |          17.12 GB 
+opackets   |                 0 |           3624560 |           3624560 
+ipackets   |           3461618 |                 0 |           3461618 
+obytes     |                 0 |        5241113760 |        5241113760 
+ibytes     |        5130117876 |                 0 |        5130117876 
+tx-pkts    |            0 pkts |        3.62 Mpkts |        3.62 Mpkts 
+rx-pkts    |        3.46 Mpkts |            0 pkts |        3.46 Mpkts 
+tx-bytes   |               0 B |           5.24 GB |           5.24 GB 
+rx-bytes   |           5.13 GB |               0 B |           5.13 GB 
 -----      |                   |                   |                   
 oerrors    |                 0 |                 0 |                 0 
 ierrors    |                 0 |                 0 |                 0 
 
-status:  |
+status:  -
 
 Press 'ESC' for navigation panel...
 status: 
@@ -1011,7 +1011,7 @@ tui>
 
 </details>
 
-<details><summary>d. logs for eUPF v0.7.1</summary>
+<details><summary>d. logs for eUPF v0.7.2</summary>
 
 **UpLink measurement**
 ```
@@ -1020,12 +1020,12 @@ start -f stl/gtp_1pkt_simple.py -p 0 -m 1000kpps -d 60
 ```
 Global Statistics
 
-connection   : localhost, Port 4501                       total_tx_L2  : 11.04 Gbps                     
-version      : STL @ v3.08                                total_tx_L1  : 11.19 Gbps                     
-cpu_util.    : 77.73% @ 1 cores (1 per dual port)         total_rx     : 9.12 Gbps                      
-rx_cpu_util. : 1.57% / 788.27 Kpps                        total_pps    : 926.08 Kpps                    
-async_util.  : 0% / 29.16 bps                             drop_rate    : 1.92 Gbps                      
-total_cps.   : 0 cps                                      queue_full   : 135,568,880 pkts               
+connection   : localhost, Port 4501                       total_tx_L2  : 10.84 Gbps                     
+version      : STL @ v3.08                                total_tx_L1  : 10.98 Gbps                     
+cpu_util.    : 45.71% @ 1 cores (1 per dual port)         total_rx     : 10.25 Gbps                     
+rx_cpu_util. : 2.01% / 885.68 Kpps                        total_pps    : 909.31 Kpps                    
+async_util.  : 0% / 10.64 bps                             drop_rate    : 0 bps                          
+total_cps.   : 0 cps                                      queue_full   : 2,796,584 pkts                 
 
 Port Statistics
 
@@ -1035,24 +1035,24 @@ owner      |              root |              root |
 link       |                UP |                UP |                   
 state      |      TRANSMITTING |              IDLE |                   
 speed      |          200 Gb/s |          200 Gb/s |                   
-CPU util.  |            77.73% |              0.0% |                   
+CPU util.  |            45.71% |              0.0% |                   
 --         |                   |                   |                   
-Tx bps L2  |        11.04 Gbps |             0 bps |        11.04 Gbps 
-Tx bps L1  |        11.19 Gbps |             0 bps |        11.19 Gbps 
-Tx pps     |       926.08 Kpps |             0 pps |       926.08 Kpps 
-Line Util. |            5.59 % |               0 % |                   
+Tx bps L2  |        10.84 Gbps |             0 bps |        10.84 Gbps 
+Tx bps L1  |        10.98 Gbps |             0 bps |        10.98 Gbps 
+Tx pps     |       909.31 Kpps |             0 pps |       909.31 Kpps 
+Line Util. |            5.49 % |               0 % |                   
 ---        |                   |                   |                   
-Rx bps     |             0 bps |         9.12 Gbps |         9.12 Gbps 
-Rx pps     |             0 pps |       788.27 Kpps |       788.27 Kpps 
+Rx bps     |             0 bps |        10.25 Gbps |        10.25 Gbps 
+Rx pps     |             0 pps |       885.68 Kpps |       885.68 Kpps 
 ----       |                   |                   |                   
-opackets   |         170356754 |                 0 |         170356754 
-ipackets   |                 1 |         139176100 |         139176101 
-obytes     |      253831563460 |                 0 |      253831563460 
-ibytes     |                74 |      201248639228 |      201248639302 
-tx-pkts    |      170.36 Mpkts |            0 pkts |      170.36 Mpkts 
-rx-pkts    |            1 pkts |      139.18 Mpkts |      139.18 Mpkts 
-tx-bytes   |         253.83 GB |               0 B |         253.83 GB 
-rx-bytes   |              74 B |         201.25 GB |         201.25 GB 
+opackets   |           6500738 |                 0 |           6500738 
+ipackets   |                 0 |           6241686 |           6241686 
+obytes     |        9686099620 |                 0 |        9686099620 
+ibytes     |                 0 |        9025477956 |        9025477956 
+tx-pkts    |         6.5 Mpkts |            0 pkts |         6.5 Mpkts 
+rx-pkts    |            0 pkts |        6.24 Mpkts |        6.24 Mpkts 
+tx-bytes   |           9.69 GB |               0 B |           9.69 GB 
+rx-bytes   |               0 B |           9.03 GB |           9.03 GB 
 -----      |                   |                   |                   
 oerrors    |                 0 |                 0 |                 0 
 ierrors    |                 0 |                 0 |                 0 
@@ -1072,12 +1072,12 @@ start -f stl/udp_1pkt_simple.py -p 1 -m 1000kpps -d 60
 ```
 Global Statistics
 
-connection   : localhost, Port 4501                       total_tx_L2  : 10.21 Gbps                     
-version      : STL @ v3.08                                total_tx_L1  : 10.35 Gbps                     
-cpu_util.    : 66.91% @ 1 cores (1 per dual port)         total_rx     : 9.38 Gbps                      
-rx_cpu_util. : 6.02% / 786.85 Kpps                        total_pps    : 887.21 Kpps                    
-async_util.  : 0% / 27.18 bps                             drop_rate    : 0 bps                          
-total_cps.   : 0 cps                                      queue_full   : 131,269,419 pkts               
+connection   : localhost, Port 4501                       total_tx_L2  : 10.81 Gbps                     
+version      : STL @ v3.08                                total_tx_L1  : 10.96 Gbps                     
+cpu_util.    : 47.66% @ 1 cores (1 per dual port)         total_rx     : 10.37 Gbps                     
+rx_cpu_util. : 2.37% / 869.88 Kpps                        total_pps    : 934.54 Kpps                    
+async_util.  : 0% / 12.25 bps                             drop_rate    : 0 bps                          
+total_cps.   : 0 cps                                      queue_full   : 2,603,801 pkts                 
 
 Port Statistics
 
@@ -1087,29 +1087,29 @@ owner      |              root |              root |
 link       |                UP |                UP |                   
 state      |              IDLE |      TRANSMITTING |                   
 speed      |          200 Gb/s |          200 Gb/s |                   
-CPU util.  |              0.0% |            66.91% |                   
+CPU util.  |              0.0% |            47.66% |                   
 --         |                   |                   |                   
-Tx bps L2  |             0 bps |        10.21 Gbps |        10.21 Gbps 
-Tx bps L1  |             0 bps |        10.35 Gbps |        10.35 Gbps 
-Tx pps     |             0 pps |       887.21 Kpps |       887.21 Kpps 
-Line Util. |               0 % |            5.18 % |                   
+Tx bps L2  |             0 bps |        10.81 Gbps |        10.81 Gbps 
+Tx bps L1  |             0 bps |        10.96 Gbps |        10.96 Gbps 
+Tx pps     |             0 pps |       934.54 Kpps |       934.54 Kpps 
+Line Util. |               0 % |            5.48 % |                   
 ---        |                   |                   |                   
-Rx bps     |         9.38 Gbps |             0 bps |         9.38 Gbps 
-Rx pps     |       786.85 Kpps |             0 pps |       786.85 Kpps 
+Rx bps     |        10.37 Gbps |             0 bps |        10.37 Gbps 
+Rx pps     |       869.85 Kpps |             0 pps |       869.85 Kpps 
 ----       |                   |                   |                   
-opackets   |                 0 |         156401731 |         156401731 
-ipackets   |         129217738 |                 0 |         129217738 
-obytes     |                 0 |      226156903026 |      226156903026 
-ibytes     |      192534429620 |                 0 |      192534429620 
-tx-pkts    |            0 pkts |       156.4 Mpkts |       156.4 Mpkts 
-rx-pkts    |      129.22 Mpkts |            0 pkts |      129.22 Mpkts 
-tx-bytes   |               0 B |         226.16 GB |         226.16 GB 
-rx-bytes   |         192.53 GB |               0 B |         192.53 GB 
+opackets   |                 0 |           7241254 |           7241254 
+ipackets   |           6726217 |                 0 |           6726217 
+obytes     |                 0 |       10470853284 |       10470853284 
+ibytes     |       10022063330 |                 0 |       10022063330 
+tx-pkts    |            0 pkts |        7.24 Mpkts |        7.24 Mpkts 
+rx-pkts    |        6.73 Mpkts |            0 pkts |        6.73 Mpkts 
+tx-bytes   |               0 B |          10.47 GB |          10.47 GB 
+rx-bytes   |          10.02 GB |               0 B |          10.02 GB 
 -----      |                   |                   |                   
 oerrors    |                 0 |                 0 |                 0 
 ierrors    |                 0 |                 0 |                 0 
 
-status:  \
+status:  /
 
 Press 'ESC' for navigation panel...
 status: 
@@ -1128,12 +1128,12 @@ start -f stl/gtp_1pkt_simple.py -p 0 -m 300kpps -d 60
 ```
 Global Statistics
 
-connection   : localhost, Port 4501                       total_tx_L2  : 3.56 Gbps                      
-version      : STL @ v3.08                                total_tx_L1  : 3.61 Gbps                      
-cpu_util.    : 4.46% @ 1 cores (1 per dual port)          total_rx     : 2.21 Gbps                      
-rx_cpu_util. : 0.14% / 190.8 Kpps                         total_pps    : 298.78 Kpps                    
-async_util.  : 0% / 22.91 bps                             drop_rate    : 1.35 Gbps                      
-total_cps.   : 0 cps                                      queue_full   : 183,080 pkts                   
+connection   : localhost, Port 4501                       total_tx_L2  : 3.33 Gbps                      
+version      : STL @ v3.08                                total_tx_L1  : 3.38 Gbps                      
+cpu_util.    : 1.85% @ 1 cores (1 per dual port)          total_rx     : 2.72 Gbps                      
+rx_cpu_util. : 0.19% / 235.26 Kpps                        total_pps    : 279.61 Kpps                    
+async_util.  : 0% / 7.47 bps                              drop_rate    : 611.52 Mbps                    
+total_cps.   : 0 cps                                      queue_full   : 2 pkts                         
 
 Port Statistics
 
@@ -1143,29 +1143,29 @@ owner      |              root |              root |
 link       |                UP |                UP |                   
 state      |      TRANSMITTING |              IDLE |                   
 speed      |          200 Gb/s |          200 Gb/s |                   
-CPU util.  |             4.46% |              0.0% |                   
+CPU util.  |             1.85% |              0.0% |                   
 --         |                   |                   |                   
-Tx bps L2  |         3.56 Gbps |          0.04 bps |         3.56 Gbps 
-Tx bps L1  |         3.61 Gbps |          0.06 bps |         3.61 Gbps 
-Tx pps     |       298.78 Kpps |             0 pps |       298.78 Kpps 
-Line Util. |             1.8 % |               0 % |                   
+Tx bps L2  |         3.33 Gbps |             0 bps |         3.33 Gbps 
+Tx bps L1  |         3.38 Gbps |             0 bps |         3.38 Gbps 
+Tx pps     |       279.61 Kpps |             0 pps |       279.61 Kpps 
+Line Util. |            1.69 % |               0 % |                   
 ---        |                   |                   |                   
-Rx bps     |             0 bps |         2.21 Gbps |         2.21 Gbps 
-Rx pps     |             0 pps |        190.8 Kpps |        190.8 Kpps 
+Rx bps     |             0 bps |         2.72 Gbps |         2.72 Gbps 
+Rx pps     |             0 pps |       235.26 Kpps |       235.26 Kpps 
 ----       |                   |                   |                   
-opackets   |          14724935 |                14 |          14724949 
-ipackets   |                12 |           8780744 |           8780756 
-obytes     |       21940151706 |             16044 |       21940167750 
-ibytes     |             16436 |       12696951624 |       12696968060 
-tx-pkts    |       14.72 Mpkts |           14 pkts |       14.72 Mpkts 
-rx-pkts    |           12 pkts |        8.78 Mpkts |        8.78 Mpkts 
-tx-bytes   |          21.94 GB |          16.04 KB |          21.94 GB 
-rx-bytes   |          16.44 KB |           12.7 GB |           12.7 GB 
+opackets   |           1403229 |                 0 |           1403229 
+ipackets   |                 0 |           1099337 |           1099337 
+obytes     |        2090811210 |                 0 |        2090811210 
+ibytes     |                 0 |        1589641302 |        1589641302 
+tx-pkts    |         1.4 Mpkts |            0 pkts |         1.4 Mpkts 
+rx-pkts    |            0 pkts |         1.1 Mpkts |         1.1 Mpkts 
+tx-bytes   |           2.09 GB |               0 B |           2.09 GB 
+rx-bytes   |               0 B |           1.59 GB |           1.59 GB 
 -----      |                   |                   |                   
 oerrors    |                 0 |                 0 |                 0 
 ierrors    |                 0 |                 0 |                 0 
 
-status:  |
+status:  \
 
 Press 'ESC' for navigation panel...
 status: 
@@ -1180,12 +1180,12 @@ start -f stl/udp_1pkt_simple.py -p 1 -m 400kpps -d 60
 ```
 Global Statistics
 
-connection   : localhost, Port 4501                       total_tx_L2  : 4.6 Gbps                       
-version      : STL @ v3.08                                total_tx_L1  : 4.66 Gbps                      
-cpu_util.    : 4.68% @ 1 cores (1 per dual port)          total_rx     : 3.55 Gbps                      
-rx_cpu_util. : 1.25% / 297.76 Kpps                        total_pps    : 397.44 Kpps                    
-async_util.  : 0% / 9.04 bps                              drop_rate    : 1.05 Gbps                      
-total_cps.   : 0 cps                                      queue_full   : 47,458 pkts                    
+connection   : localhost, Port 4501                       total_tx_L2  : 4.57 Gbps                      
+version      : STL @ v3.08                                total_tx_L1  : 4.63 Gbps                      
+cpu_util.    : 3.31% @ 1 cores (1 per dual port)          total_rx     : 3.42 Gbps                      
+rx_cpu_util. : 1.04% / 286.77 Kpps                        total_pps    : 394.96 Kpps                    
+async_util.  : 0% / 23.67 bps                             drop_rate    : 1.15 Gbps                      
+total_cps.   : 0 cps                                      queue_full   : 345 pkts                       
 
 Port Statistics
 
@@ -1195,29 +1195,29 @@ owner      |              root |              root |
 link       |                UP |                UP |                   
 state      |              IDLE |      TRANSMITTING |                   
 speed      |          200 Gb/s |          200 Gb/s |                   
-CPU util.  |              0.0% |             4.68% |                   
+CPU util.  |              0.0% |             3.31% |                   
 --         |                   |                   |                   
-Tx bps L2  |         22.55 bps |          4.6 Gbps |          4.6 Gbps 
-Tx bps L1  |         32.35 bps |         4.66 Gbps |         4.66 Gbps 
-Tx pps     |          0.06 pps |       397.44 Kpps |       397.44 Kpps 
-Line Util. |               0 % |            2.33 % |                   
+Tx bps L2  |         91.09 bps |         4.57 Gbps |         4.57 Gbps 
+Tx bps L1  |        130.69 bps |         4.63 Gbps |         4.63 Gbps 
+Tx pps     |          0.25 pps |       394.96 Kpps |       394.96 Kpps 
+Line Util. |               0 % |            2.32 % |                   
 ---        |                   |                   |                   
-Rx bps     |         3.55 Gbps |             0 bps |         3.55 Gbps 
-Rx pps     |       297.76 Kpps |             0 pps |       297.76 Kpps 
+Rx bps     |         3.42 Gbps |             0 bps |         3.42 Gbps 
+Rx pps     |       286.77 Kpps |             0 pps |       286.77 Kpps 
 ----       |                   |                   |                   
-opackets   |                 1 |           4064657 |           4064658 
-ipackets   |           2702396 |                 0 |           2702396 
-obytes     |                46 |        5877494022 |        5877494068 
-ibytes     |        4026568596 |                 0 |        4026568596 
-tx-pkts    |            1 pkts |        4.06 Mpkts |        4.06 Mpkts 
-rx-pkts    |         2.7 Mpkts |            0 pkts |         2.7 Mpkts 
-tx-bytes   |              46 B |           5.88 GB |           5.88 GB 
-rx-bytes   |           4.03 GB |               0 B |           4.03 GB 
+opackets   |                 2 |          10648384 |          10648386 
+ipackets   |           6447516 |                 0 |           6447516 
+obytes     |                92 |       15397563264 |       15397563356 
+ibytes     |        9606795952 |                 0 |        9606795952 
+tx-pkts    |            2 pkts |       10.65 Mpkts |       10.65 Mpkts 
+rx-pkts    |        6.45 Mpkts |            0 pkts |        6.45 Mpkts 
+tx-bytes   |              92 B |           15.4 GB |           15.4 GB 
+rx-bytes   |           9.61 GB |               0 B |           9.61 GB 
 -----      |                   |                   |                   
 oerrors    |                 0 |                 0 |                 0 
 ierrors    |                 0 |                 0 |                 0 
 
-status:  /
+status:  -
 
 Press 'ESC' for navigation panel...
 status: 
@@ -1236,12 +1236,12 @@ start -f stl/gtp_1pkt_simple.py -p 0 -m 1000kpps -d 60
 ```
 Global Statistics
 
-connection   : localhost, Port 4501                       total_tx_L2  : 11.09 Gbps                     
-version      : STL @ v3.08                                total_tx_L1  : 11.24 Gbps                     
-cpu_util.    : 72.77% @ 1 cores (1 per dual port)         total_rx     : 9.13 Gbps                      
-rx_cpu_util. : 6.46% / 789.35 Kpps                        total_pps    : 930.37 Kpps                    
-async_util.  : 0% / 8.36 bps                              drop_rate    : 1.96 Gbps                      
-total_cps.   : 0 cps                                      queue_full   : 11,850,307 pkts                
+connection   : localhost, Port 4501                       total_tx_L2  : 11.01 Gbps                     
+version      : STL @ v3.08                                total_tx_L1  : 11.16 Gbps                     
+cpu_util.    : 34.28% @ 1 cores (1 per dual port)         total_rx     : 10.29 Gbps                     
+rx_cpu_util. : 2.2% / 889.69 Kpps                         total_pps    : 923.66 Kpps                    
+async_util.  : 0% / 8.37 bps                              drop_rate    : 0 bps                          
+total_cps.   : 0 cps                                      queue_full   : 2,032,818 pkts                 
 
 Port Statistics
 
@@ -1251,29 +1251,29 @@ owner      |              root |              root |
 link       |                UP |                UP |                   
 state      |      TRANSMITTING |              IDLE |                   
 speed      |          200 Gb/s |          200 Gb/s |                   
-CPU util.  |            72.77% |              0.0% |                   
+CPU util.  |            34.28% |              0.0% |                   
 --         |                   |                   |                   
-Tx bps L2  |        11.09 Gbps |             0 bps |        11.09 Gbps 
-Tx bps L1  |        11.24 Gbps |             0 bps |        11.24 Gbps 
-Tx pps     |       930.37 Kpps |             0 pps |       930.37 Kpps 
-Line Util. |            5.62 % |               0 % |                   
+Tx bps L2  |        11.01 Gbps |             0 bps |        11.01 Gbps 
+Tx bps L1  |        11.16 Gbps |             0 bps |        11.16 Gbps 
+Tx pps     |       923.66 Kpps |             0 pps |       923.66 Kpps 
+Line Util. |            5.58 % |               0 % |                   
 ---        |                   |                   |                   
-Rx bps     |             0 bps |         9.13 Gbps |         9.13 Gbps 
-Rx pps     |             0 pps |       789.35 Kpps |       789.35 Kpps 
+Rx bps     |          0.01 bps |        10.29 Gbps |        10.29 Gbps 
+Rx pps     |             0 pps |        889.7 Kpps |        889.7 Kpps 
 ----       |                   |                   |                   
-opackets   |          16995607 |                 0 |          16995607 
-ipackets   |                 0 |          13931280 |          13931280 
-obytes     |       25323454430 |                 0 |       25323454430 
-ibytes     |                 0 |       20144630880 |       20144630880 
-tx-pkts    |          17 Mpkts |            0 pkts |          17 Mpkts 
-rx-pkts    |            0 pkts |       13.93 Mpkts |       13.93 Mpkts 
-tx-bytes   |          25.32 GB |               0 B |          25.32 GB 
-rx-bytes   |               0 B |          20.14 GB |          20.14 GB 
+opackets   |           5974768 |                 0 |           5974768 
+ipackets   |                 0 |           5753905 |           5753905 
+obytes     |        8902404320 |                 0 |        8902404320 
+ibytes     |                 0 |        8320146630 |        8320146630 
+tx-pkts    |        5.97 Mpkts |            0 pkts |        5.97 Mpkts 
+rx-pkts    |            0 pkts |        5.75 Mpkts |        5.75 Mpkts 
+tx-bytes   |            8.9 GB |               0 B |            8.9 GB 
+rx-bytes   |               0 B |           8.32 GB |           8.32 GB 
 -----      |                   |                   |                   
 oerrors    |                 0 |                 0 |                 0 
 ierrors    |                 0 |                 0 |                 0 
 
-status:  -
+status:  \
 
 Press 'ESC' for navigation panel...
 status: 
@@ -1288,12 +1288,12 @@ start -f stl/udp_1pkt_simple.py -p 1 -m 1000kpps -d 60
 ```
 Global Statistics
 
-connection   : localhost, Port 4501                       total_tx_L2  : 10.67 Gbps                     
-version      : STL @ v3.08                                total_tx_L1  : 10.82 Gbps                     
-cpu_util.    : 65.72% @ 1 cores (1 per dual port)         total_rx     : 9.24 Gbps                      
-rx_cpu_util. : 5.62% / 775.18 Kpps                        total_pps    : 922.2 Kpps                     
-async_util.  : 0% / 25.37 bps                             drop_rate    : 1.43 Gbps                      
-total_cps.   : 0 cps                                      queue_full   : 78,118,347 pkts                
+connection   : localhost, Port 4501                       total_tx_L2  : 10.46 Gbps                     
+version      : STL @ v3.08                                total_tx_L1  : 10.61 Gbps                     
+cpu_util.    : 37.58% @ 1 cores (1 per dual port)         total_rx     : 10.21 Gbps                     
+rx_cpu_util. : 2.42% / 856.69 Kpps                        total_pps    : 904.51 Kpps                    
+async_util.  : 0% / 19.76 bps                             drop_rate    : 0 bps                          
+total_cps.   : 0 cps                                      queue_full   : 3,331,302 pkts                 
 
 Port Statistics
 
@@ -1303,29 +1303,29 @@ owner      |              root |              root |
 link       |                UP |                UP |                   
 state      |              IDLE |      TRANSMITTING |                   
 speed      |          200 Gb/s |          200 Gb/s |                   
-CPU util.  |              0.0% |            65.72% |                   
+CPU util.  |              0.0% |            37.58% |                   
 --         |                   |                   |                   
-Tx bps L2  |             0 bps |        10.67 Gbps |        10.67 Gbps 
-Tx bps L1  |             0 bps |        10.82 Gbps |        10.82 Gbps 
-Tx pps     |             0 pps |        922.2 Kpps |        922.2 Kpps 
-Line Util. |               0 % |            5.41 % |                   
+Tx bps L2  |             0 bps |        10.46 Gbps |        10.46 Gbps 
+Tx bps L1  |             0 bps |        10.61 Gbps |        10.61 Gbps 
+Tx pps     |             0 pps |       904.51 Kpps |       904.51 Kpps 
+Line Util. |               0 % |             5.3 % |                   
 ---        |                   |                   |                   
-Rx bps     |         9.24 Gbps |             0 bps |         9.24 Gbps 
-Rx pps     |       775.18 Kpps |             0 pps |       775.18 Kpps 
+Rx bps     |        10.21 Gbps |             0 bps |        10.21 Gbps 
+Rx pps     |       856.69 Kpps |             0 pps |       856.69 Kpps 
 ----       |                   |                   |                   
-opackets   |                 0 |          96712271 |          96712271 
-ipackets   |          78084427 |                 0 |          78084427 
-obytes     |                 0 |      139845943866 |      139845943866 
-ibytes     |      116345796230 |                 0 |      116345796230 
-tx-pkts    |            0 pkts |       96.71 Mpkts |       96.71 Mpkts 
-rx-pkts    |       78.08 Mpkts |            0 pkts |       78.08 Mpkts 
-tx-bytes   |               0 B |         139.85 GB |         139.85 GB 
-rx-bytes   |         116.35 GB |               0 B |         116.35 GB 
+opackets   |                 0 |           8875812 |           8875812 
+ipackets   |           8526598 |                 0 |           8526598 
+obytes     |                 0 |       12834424152 |       12834424152 
+ibytes     |       12704631020 |                 0 |       12704631020 
+tx-pkts    |            0 pkts |        8.88 Mpkts |        8.88 Mpkts 
+rx-pkts    |        8.53 Mpkts |            0 pkts |        8.53 Mpkts 
+tx-bytes   |               0 B |          12.83 GB |          12.83 GB 
+rx-bytes   |           12.7 GB |               0 B |           12.7 GB 
 -----      |                   |                   |                   
 oerrors    |                 0 |                 0 |                 0 
 ierrors    |                 0 |                 0 |                 0 
 
-status:  \
+status:  -
 
 Press 'ESC' for navigation panel...
 status: 
@@ -1341,13 +1341,13 @@ tui>
 
 | # | UPF / Date | UpLink<br>Avg<br>(msec) | <br>Max<br>(msec) | <br>Min<br>(msec) | DownLink<br>Avg<br>(msec) | <br>Max<br>(msec) | <br>Min<br>(msec) |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| a-1 | Open5GS UPF v2.8.0 (TUN)<br>2026.10.09 | 0.280 | 0.374 | 0.255 | 0.280 | 0.309 | 0.266 |
-| a-2 | Open5GS UPF v2.8.0 (TAP)<br>2026.10.09 | 0.258 | 0.265 | 0.240 | 0.261 | 0.285 | 0.235 |
-| b | free5GC UPF v1.3.0<br>2026.09.05 | 0.213 | 0.230 | 0.196 | 0.208 | 0.229 | 0.193 |
-| c | UPG-VPP v1.13.0<br>2024.03.25 | 0.159 | 0.168 | 0.151 | 0.152 | 0.171 | 0.137 |
-| d | eUPF v0.7.1 (native mode)<br>2026.10.05 | 0.208 | 0.217 | 0.205 | 0.212 | 0.242 | 0.179 |
-| e-1 | OAI-CN5G-UPF v2.2.1<br>(Simple Switch)<br>2026.10.07 | 0.260 | 0.288 | 0.218 | 0.249 | 0.262 | 0.239 |
-| e-2 | OAI-CN5G-UPF v2.2.1<br>(eBPF/XDP)<br>2026.10.07 | 0.201 | 0.209 | 0.175 | 0.190 | 0.210 | 0.179 |
+| a-1 | Open5GS UPF v2.8.0 (TUN)<br>2026.12.27 | 0.214 | 0.228 | 0.187 | 0.219 | 0.228 | 0.195 |
+| a-2 | Open5GS UPF v2.8.0 (TAP)<br>2026.12.27 | 0.233 | 0.245 | 0.210 | 0.246 | 0.261 | 0.223 |
+| b | free5GC UPF v1.4.0<br>2026.12.24 | 0.147 | 0.158 | 0.139 | 0.168 | 0.186 | 0.143 |
+| c | UPG-VPP v1.13.0<br>2024.03.25 | 0.146 | 0.157 | 0.118 | 0.124 | 0.133 | 0.108 |
+| d | eUPF v0.7.2 (native mode)<br>2026.11.30 | 0.154 | 0.171 | 0.127 | 0.155 | 0.172 | 0.134 |
+| e-1 | OAI-CN5G-UPF v2.2.1<br>(Simple Switch)<br>2026.12.21 | 0.203 | 0.218 | 0.189 | 0.212 | 0.244 | 0.179 |
+| e-2 | OAI-CN5G-UPF v2.2.1<br>(eBPF/XDP)<br>2026.12.21 | 0.172 | 0.193 | 0.139 | 0.168 | 0.181 | 0.147 |
 
 <details><summary>a-1. logs for Open5GS UPF v2.8.0 (TUN)</summary>
 
@@ -1362,11 +1362,11 @@ Latency Statistics
 -------------+---------------
 TX pkts      |             11 
 RX pkts      |             11 
-Max latency  |            374 
-Min latency  |            255 
-Avg latency  |            280 
+Max latency  |            228 
+Min latency  |            187 
+Avg latency  |            214 
 -- Window -- |                
-Last max     |            270 
+Last max     |            228 
 Last-1       |                
 Last-2       |                
 Last-3       |                
@@ -1381,7 +1381,7 @@ Last-11      |
 Last-12      |                
 Last-13      |                
 ---          |                
-Jitter       |             30 
+Jitter       |             19 
 ----         |                
 Errors       |              0 
 
@@ -1397,13 +1397,13 @@ Latency Statistics
 
    PG ID     |       1        
 -------------+---------------
-TX pkts      |             11 
-RX pkts      |             11 
-Max latency  |            309 
-Min latency  |            266 
-Avg latency  |            280 
+TX pkts      |             10 
+RX pkts      |             10 
+Max latency  |            228 
+Min latency  |            195 
+Avg latency  |            219 
 -- Window -- |                
-Last max     |            272 
+Last max     |            228 
 Last-1       |                
 Last-2       |                
 Last-3       |                
@@ -1418,7 +1418,7 @@ Last-11      |
 Last-12      |                
 Last-13      |                
 ---          |                
-Jitter       |             18 
+Jitter       |             21 
 ----         |                
 Errors       |              0 
 
@@ -1440,11 +1440,11 @@ Latency Statistics
 -------------+---------------
 TX pkts      |             11 
 RX pkts      |             11 
-Max latency  |            265 
-Min latency  |            240 
-Avg latency  |            258 
+Max latency  |            245 
+Min latency  |            210 
+Avg latency  |            233 
 -- Window -- |                
-Last max     |            265 
+Last max     |            239 
 Last-1       |                
 Last-2       |                
 Last-3       |                
@@ -1459,7 +1459,7 @@ Last-11      |
 Last-12      |                
 Last-13      |                
 ---          |                
-Jitter       |             18 
+Jitter       |             17 
 ----         |                
 Errors       |              0 
 
@@ -1477,11 +1477,11 @@ Latency Statistics
 -------------+---------------
 TX pkts      |             11 
 RX pkts      |             11 
-Max latency  |            285 
-Min latency  |            235 
-Avg latency  |            261 
+Max latency  |            261 
+Min latency  |            223 
+Avg latency  |            246 
 -- Window -- |                
-Last max     |            266 
+Last max     |            244 
 Last-1       |              0 
 Last-2       |              0 
 Last-3       |              0 
@@ -1496,7 +1496,7 @@ Last-11      |              0
 Last-12      |              0 
 Last-13      |              0 
 ---          |                
-Jitter       |             21 
+Jitter       |             13 
 ----         |                
 Errors       |              0 
 
@@ -1505,7 +1505,7 @@ trex>
 
 </details>
 
-<details><summary>b. logs for free5GC UPF v1.3.0</summary>
+<details><summary>b. logs for free5GC UPF v1.4.0</summary>
 
 **UpLink measurement**
 ```
@@ -1518,11 +1518,11 @@ Latency Statistics
 -------------+---------------
 TX pkts      |             11 
 RX pkts      |             11 
-Max latency  |            230 
-Min latency  |            196 
-Avg latency  |            213 
+Max latency  |            158 
+Min latency  |            139 
+Avg latency  |            147 
 -- Window -- |                
-Last max     |            218 
+Last max     |            139 
 Last-1       |                
 Last-2       |                
 Last-3       |                
@@ -1537,7 +1537,7 @@ Last-11      |
 Last-12      |                
 Last-13      |                
 ---          |                
-Jitter       |             14 
+Jitter       |             13 
 ----         |                
 Errors       |              0 
 
@@ -1555,11 +1555,11 @@ Latency Statistics
 -------------+---------------
 TX pkts      |             11 
 RX pkts      |             11 
-Max latency  |            229 
-Min latency  |            193 
-Avg latency  |            208 
+Max latency  |            186 
+Min latency  |            143 
+Avg latency  |            168 
 -- Window -- |                
-Last max     |            193 
+Last max     |            165 
 Last-1       |                
 Last-2       |                
 Last-3       |                
@@ -1574,7 +1574,7 @@ Last-11      |
 Last-12      |                
 Last-13      |                
 ---          |                
-Jitter       |             14 
+Jitter       |             17 
 ----         |                
 Errors       |              0 
 
@@ -1596,11 +1596,89 @@ Latency Statistics
 -------------+---------------
 TX pkts      |             11 
 RX pkts      |             11 
-Max latency  |            168 
-Min latency  |            151 
-Avg latency  |            159 
+Max latency  |            157 
+Min latency  |            118 
+Avg latency  |            146 
 -- Window -- |                
-Last max     |            153 
+Last max     |            149 
+Last-1       |              0 
+Last-2       |              0 
+Last-3       |              0 
+Last-4       |              0 
+Last-5       |              0 
+Last-6       |              0 
+Last-7       |              0 
+Last-8       |              0 
+Last-9       |              0 
+Last-10      |              0 
+Last-11      |              0 
+Last-12      |              0 
+Last-13      |              0 
+---          |                
+Jitter       |             13 
+----         |                
+Errors       |              0 
+
+trex>
+```
+
+**DownLink measurement**
+```
+start -f stl/udp_latency_1pkt_simple.py -p 1 -d 10
+```
+```
+Latency Statistics
+
+   PG ID     |       1        
+-------------+---------------
+TX pkts      |             11 
+RX pkts      |             11 
+Max latency  |            133 
+Min latency  |            108 
+Avg latency  |            124 
+-- Window -- |                
+Last max     |            130 
+Last-1       |                
+Last-2       |                
+Last-3       |                
+Last-4       |                
+Last-5       |                
+Last-6       |                
+Last-7       |                
+Last-8       |                
+Last-9       |                
+Last-10      |                
+Last-11      |                
+Last-12      |                
+Last-13      |                
+---          |                
+Jitter       |              9 
+----         |                
+Errors       |              0 
+
+trex>
+```
+
+</details>
+
+<details><summary>d. logs for eUPF v0.7.2</summary>
+
+**UpLink measurement**
+```
+start -f stl/gtp_latency_1pkt_simple.py -p 0 -d 10
+```
+```
+Latency Statistics
+
+   PG ID     |       0        
+-------------+---------------
+TX pkts      |             10 
+RX pkts      |             10 
+Max latency  |            171 
+Min latency  |            127 
+Avg latency  |            154 
+-- Window -- |                
+Last max     |            145 
 Last-1       |                
 Last-2       |                
 Last-3       |                
@@ -1633,11 +1711,11 @@ Latency Statistics
 -------------+---------------
 TX pkts      |             11 
 RX pkts      |             11 
-Max latency  |            171 
-Min latency  |            137 
-Avg latency  |            152 
+Max latency  |            172 
+Min latency  |            134 
+Avg latency  |            155 
 -- Window -- |                
-Last max     |            153 
+Last max     |            155 
 Last-1       |                
 Last-2       |                
 Last-3       |                
@@ -1661,7 +1739,7 @@ trex>
 
 </details>
 
-<details><summary>d. logs for eUPF v0.7.1</summary>
+<details><summary>e-1. logs for OAI-CN5G-UPF v2.2.1 (Simple Switch)</summary>
 
 **UpLink measurement**
 ```
@@ -1674,11 +1752,89 @@ Latency Statistics
 -------------+---------------
 TX pkts      |             11 
 RX pkts      |             11 
-Max latency  |            217 
-Min latency  |            205 
-Avg latency  |            208 
+Max latency  |            218 
+Min latency  |            189 
+Avg latency  |            203 
 -- Window -- |                
-Last max     |            208 
+Last max     |            203 
+Last-1       |                
+Last-2       |                
+Last-3       |                
+Last-4       |                
+Last-5       |                
+Last-6       |                
+Last-7       |                
+Last-8       |                
+Last-9       |                
+Last-10      |                
+Last-11      |                
+Last-12      |                
+Last-13      |                
+---          |                
+Jitter       |             14 
+----         |                
+Errors       |              0 
+
+trex>
+```
+
+**DownLink measurement**
+```
+start -f stl/udp_latency_1pkt_simple.py -p 1 -d 10
+```
+```
+Latency Statistics
+
+   PG ID     |       1        
+-------------+---------------
+TX pkts      |             11 
+RX pkts      |             11 
+Max latency  |            244 
+Min latency  |            179 
+Avg latency  |            212 
+-- Window -- |                
+Last max     |            203 
+Last-1       |                
+Last-2       |                
+Last-3       |                
+Last-4       |                
+Last-5       |                
+Last-6       |                
+Last-7       |                
+Last-8       |                
+Last-9       |                
+Last-10      |                
+Last-11      |                
+Last-12      |                
+Last-13      |                
+---          |                
+Jitter       |             24 
+----         |                
+Errors       |              0 
+
+trex>
+```
+
+</details>
+
+<details><summary>e-2. logs for OAI-CN5G-UPF v2.2.1 (eBPF/XDP)</summary>
+
+**UpLink measurement**
+```
+start -f stl/gtp_latency_1pkt_simple.py -p 0 -d 10
+```
+```
+Latency Statistics
+
+   PG ID     |       0        
+-------------+---------------
+TX pkts      |             11 
+RX pkts      |             11 
+Max latency  |            193 
+Min latency  |            139 
+Avg latency  |            172 
+-- Window -- |                
+Last max     |            174 
 Last-1       |                
 Last-2       |                
 Last-3       |                
@@ -1711,11 +1867,11 @@ Latency Statistics
 -------------+---------------
 TX pkts      |             11 
 RX pkts      |             11 
-Max latency  |            242 
-Min latency  |            179 
-Avg latency  |            212 
+Max latency  |            181 
+Min latency  |            147 
+Avg latency  |            168 
 -- Window -- |                
-Last max     |            195 
+Last max     |            173 
 Last-1       |                
 Last-2       |                
 Last-3       |                
@@ -1730,163 +1886,7 @@ Last-11      |
 Last-12      |                
 Last-13      |                
 ---          |                
-Jitter       |             18 
-----         |                
-Errors       |              0 
-
-trex>
-```
-
-</details>
-
-<details><summary>e-1. logs for OAI-CN5G-UPF v2.2.1 (Simple Switch)</summary>
-
-**UpLink measurement**
-```
-start -f stl/gtp_latency_1pkt_simple.py -p 0 -d 10
-```
-```
-Latency Statistics
-
-   PG ID     |       0        
--------------+---------------
-TX pkts      |             11 
-RX pkts      |             11 
-Max latency  |            288 
-Min latency  |            218 
-Avg latency  |            260 
--- Window -- |                
-Last max     |            281 
-Last-1       |                
-Last-2       |                
-Last-3       |                
-Last-4       |                
-Last-5       |                
-Last-6       |                
-Last-7       |                
-Last-8       |                
-Last-9       |                
-Last-10      |                
-Last-11      |                
-Last-12      |                
-Last-13      |                
----          |                
-Jitter       |             23 
-----         |                
-Errors       |              0 
-
-trex>
-```
-
-**DownLink measurement**
-```
-start -f stl/udp_latency_1pkt_simple.py -p 1 -d 10
-```
-```
-Latency Statistics
-
-   PG ID     |       1        
--------------+---------------
-TX pkts      |             11 
-RX pkts      |             11 
-Max latency  |            262 
-Min latency  |            239 
-Avg latency  |            249 
--- Window -- |                
-Last max     |            247 
-Last-1       |                
-Last-2       |                
-Last-3       |                
-Last-4       |                
-Last-5       |                
-Last-6       |                
-Last-7       |                
-Last-8       |                
-Last-9       |                
-Last-10      |                
-Last-11      |                
-Last-12      |                
-Last-13      |                
----          |                
-Jitter       |             14 
-----         |                
-Errors       |              0 
-
-trex>
-```
-
-</details>
-
-<details><summary>e-2. logs for OAI-CN5G-UPF v2.2.1 (eBPF/XDP)</summary>
-
-**UpLink measurement**
-```
-start -f stl/gtp_latency_1pkt_simple.py -p 0 -d 10
-```
-```
-Latency Statistics
-
-   PG ID     |       0        
--------------+---------------
-TX pkts      |             11 
-RX pkts      |             11 
-Max latency  |            209 
-Min latency  |            175 
-Avg latency  |            201 
--- Window -- |                
-Last max     |            202 
-Last-1       |                
-Last-2       |                
-Last-3       |                
-Last-4       |                
-Last-5       |                
-Last-6       |                
-Last-7       |                
-Last-8       |                
-Last-9       |                
-Last-10      |                
-Last-11      |                
-Last-12      |                
-Last-13      |                
----          |                
-Jitter       |             16 
-----         |                
-Errors       |              0 
-
-trex>
-```
-
-**DownLink measurement**
-```
-start -f stl/udp_latency_1pkt_simple.py -p 1 -d 10
-```
-```
-Latency Statistics
-
-   PG ID     |       1        
--------------+---------------
-TX pkts      |             11 
-RX pkts      |             11 
-Max latency  |            210 
-Min latency  |            179 
-Avg latency  |            190 
--- Window -- |                
-Last max     |            179 
-Last-1       |                
-Last-2       |                
-Last-3       |                
-Last-4       |                
-Last-5       |                
-Last-6       |                
-Last-7       |                
-Last-8       |                
-Last-9       |                
-Last-10      |                
-Last-11      |                
-Last-12      |                
-Last-13      |                
----          |                
-Jitter       |             14 
+Jitter       |             11 
 ----         |                
 Errors       |              0 
 
@@ -1922,6 +1922,7 @@ I would like to thank all the excellent developers and contributors who develope
 
 ## Changelog (summary)
 
+- [2026.12.29] Updated the VM OS for Open5GS UPF, free5GC UPF (go-upf) and eUPF to Ubuntu 26.04, upgraded the versions of all UPFs except UPG-VPP, and re-measured the performance of all UPFs on Proxmox VE 9.3.1.
 - [2026.10.10] Upgraded Proxmox VE from 8.4.19 to 9.2.10 and re-measured all UPFs.
 - [2026.08.11] Measured OAI-CN5G-UPF again.
 - [2026.08.08] Following [Open5GS UPF commit - upf: Attempt multiple reads on userplane socket per poll callback](https://github.com/open5gs/open5gs/commit/06db7255959405f0ce50cb1a664c4f5d62838a80), measured again to investigate changes in performance. As a result, some improvements were observed.
