@@ -84,7 +84,7 @@ The UPFs used are as follows.
   gtp5g v0.10.3 (2026.08.04) - https://github.com/free5gc/gtp5g
 - UPG-VPP v1.13.0 (2024.03.25) - https://github.com/travelping/upg-vpp
 - eUPF v0.7.2 (2026.10.30) - https://github.com/edgecomllc/eupf
-- OAI-CN5G-UPF v2.2.1 (2026.12.21) - https://github.com/openairinterface/oai-cn5g-upf
+- OAI-CN5G-UPF v2.2.2 (2026.12.21) - https://github.com/openairinterface/oai-cn5g-upf
 
 Each VMs are as follows.  
 | VM | SW & Role | IP address | OS | CPU | Mem | HDD |
@@ -100,7 +100,7 @@ Each VMs are as follows.
 | b | free5GC UPF<br>(go-upf) v1.4.0<br>***kernel module*** | 2026.12.24 | `475e0b8865aa14ac603e5b18a9acadf693c40fe6` | Ubuntu 26.04 |
 | c | UPG-VPP v1.13.0<br>***DPDK/VPP*** | 2024.03.25 | `dfdf64000566d35955d7c180720ff66086bd3572` | Ubuntu 24.04 |
 | d | eUPF v0.7.2<br>***eBPF/XDP*** | 2026.10.30 | `758ad14f6d350dafc2ff24b8bdcef3114415dfe6` | Ubuntu 26.04 |
-| e | OAI-CN5G-UPF v2.2.1<br>***eBPF/XDP*** | 2026.12.21 | `ed7ffc9573946b923feaccac9b81ec759fd9b16c` | Ubuntu 24.04 |
+| e | OAI-CN5G-UPF v2.2.2<br>***eBPF/XDP*** | 2026.12.21 | `ed7ffc9573946b923feaccac9b81ec759fd9b16c` | Ubuntu 24.04 |
 
 The network interfaces of each VM except VM-DUT are as follows.
 | VM | Device | Model | Linux Bridge | IP address | Interface |
@@ -167,7 +167,7 @@ Please refer to the following for building Simple PFCP Client, TRex and UPFs res
 - free5GC UPF (go-upf) v1.4.0 (2026.12.24) - https://free5gc.org/guide/
 - UPG-VPP v1.13.0 (2024.03.25) - https://github.com/s5uishida/install_vpp_upf_dpdk
 - eUPF v0.7.2 (2026.10.30) - https://github.com/s5uishida/install_eupf
-- OAI-CN5G-UPF v2.2.1 (2026.12.21) - https://github.com/s5uishida/install_oai_upf
+- OAI-CN5G-UPF v2.2.2 (2026.12.21) - https://github.com/s5uishida/install_oai_upf
 
 <a id="changes_pfcp"></a>
 
@@ -471,7 +471,7 @@ Please refer to the following for building Simple PFCP Client, TRex and UPFs res
 - free5GC UPF (go-upf) v1.4.0 (2026.12.24) - https://github.com/s5uishida/install_goupf
 - UPG-VPP v1.13.0 (2024.03.25) - https://github.com/s5uishida/install_vpp_upf_dpdk
 - eUPF v0.7.2 (2026.10.30) - https://github.com/s5uishida/install_eupf
-- OAI-CN5G-UPF v2.2.1 (2026.12.21) - https://github.com/s5uishida/install_oai_upf
+- OAI-CN5G-UPF v2.2.2 (2026.12.21) - https://github.com/s5uishida/install_oai_upf
 
 <a id="run"></a>
 
@@ -574,8 +574,8 @@ In this measurement, the UDP payload size is set to 1400 bytes.
 | b | free5GC UPF v1.4.0<br>2026.12.24 | Tx:5.61<br>Rx:5.29 | Tx:470.71<br>Rx:457.35 | 3.23 | Tx:5.55<br>Rx:4.29 | Tx:480.04<br>Rx:360.73 | 3.38 |
 | c | UPG-VPP v1.13.0<br>2024.03.25 | Tx:9.61<br>Rx:8.56 | Tx:806.25<br>Rx:739.58 | 60.1 | Tx:9.37<br>Rx:9.32 | Tx:809.75<br>Rx:785.96 | 49.98 |
 | d | eUPF v0.7.2 (native mode)<br>2026.11.30 | Tx:10.84<br>Rx:10.25 | Tx:909.31<br>Rx:885.68 | 45.71 | Tx:10.81<br>Rx:10.37 | Tx:934.54<br>Rx:869.85 | 47.66 |
-| e-1 | OAI-CN5G-UPF v2.2.1<br>(Simple Switch)<br>2026.12.21 | Tx:3.33<br>Rx:2.72 | Tx:279.61<br>Rx:235.26 | 1.85 | Tx:4.57<br>Rx:3.42 | Tx:394.96<br>Rx:286.77 | 3.31 |
-| e-2 | OAI-CN5G-UPF v2.2.1<br>(eBPF/XDP)<br>2026.12.21 | Tx:11.01<br>Rx:10.29 | Tx:923.66<br>Rx:889.7 | 34.28 | Tx:10.46<br>Rx:10.21 | Tx:904.51<br>Rx:856.69 | 37.58 |
+| e-1 | OAI-CN5G-UPF v2.2.2<br>(Simple Switch)<br>2026.12.21 | Tx:3.33<br>Rx:2.72 | Tx:279.61<br>Rx:235.26 | 1.85 | Tx:4.57<br>Rx:3.42 | Tx:394.96<br>Rx:286.77 | 3.31 |
+| e-2 | OAI-CN5G-UPF v2.2.2<br>(eBPF/XDP)<br>2026.12.21 | Tx:11.01<br>Rx:10.29 | Tx:923.66<br>Rx:889.7 | 34.28 | Tx:10.46<br>Rx:10.21 | Tx:904.51<br>Rx:856.69 | 37.58 |
 
 1. CPU load - per core of TRex VM (VM-TG). In this case only one core is used.
 
@@ -1119,7 +1119,7 @@ tui>
 
 </details>
 
-<details><summary>e-1. logs for OAI-CN5G-UPF v2.2.1 (Simple Switch)</summary>
+<details><summary>e-1. logs for OAI-CN5G-UPF v2.2.2 (Simple Switch)</summary>
 
 **UpLink measurement**
 ```
@@ -1227,7 +1227,7 @@ tui>
 
 </details>
 
-<details><summary>e-2. logs for OAI-CN5G-UPF v2.2.1 (eBPF/XDP)</summary>
+<details><summary>e-2. logs for OAI-CN5G-UPF v2.2.2 (eBPF/XDP)</summary>
 
 **UpLink measurement**
 ```
@@ -1346,8 +1346,8 @@ tui>
 | b | free5GC UPF v1.4.0<br>2026.12.24 | 0.147 | 0.158 | 0.139 | 0.168 | 0.186 | 0.143 |
 | c | UPG-VPP v1.13.0<br>2024.03.25 | 0.146 | 0.157 | 0.118 | 0.124 | 0.133 | 0.108 |
 | d | eUPF v0.7.2 (native mode)<br>2026.11.30 | 0.154 | 0.171 | 0.127 | 0.155 | 0.172 | 0.134 |
-| e-1 | OAI-CN5G-UPF v2.2.1<br>(Simple Switch)<br>2026.12.21 | 0.203 | 0.218 | 0.189 | 0.212 | 0.244 | 0.179 |
-| e-2 | OAI-CN5G-UPF v2.2.1<br>(eBPF/XDP)<br>2026.12.21 | 0.172 | 0.193 | 0.139 | 0.168 | 0.181 | 0.147 |
+| e-1 | OAI-CN5G-UPF v2.2.2<br>(Simple Switch)<br>2026.12.21 | 0.203 | 0.218 | 0.189 | 0.212 | 0.244 | 0.179 |
+| e-2 | OAI-CN5G-UPF v2.2.2<br>(eBPF/XDP)<br>2026.12.21 | 0.172 | 0.193 | 0.139 | 0.168 | 0.181 | 0.147 |
 
 <details><summary>a-1. logs for Open5GS UPF v2.8.0 (TUN)</summary>
 
@@ -1739,7 +1739,7 @@ trex>
 
 </details>
 
-<details><summary>e-1. logs for OAI-CN5G-UPF v2.2.1 (Simple Switch)</summary>
+<details><summary>e-1. logs for OAI-CN5G-UPF v2.2.2 (Simple Switch)</summary>
 
 **UpLink measurement**
 ```
@@ -1817,7 +1817,7 @@ trex>
 
 </details>
 
-<details><summary>e-2. logs for OAI-CN5G-UPF v2.2.1 (eBPF/XDP)</summary>
+<details><summary>e-2. logs for OAI-CN5G-UPF v2.2.2 (eBPF/XDP)</summary>
 
 **UpLink measurement**
 ```
